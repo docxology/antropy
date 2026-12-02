@@ -47,7 +47,9 @@ The version-specific archive identifier is
 The supplied published source paper is not redistributed.
 
 The [manuscript guide](manuscript/README.md) links the editable sections,
-native publication profile and pinned PDF replay. The [native template integration](template-integration.md) documents how the release builder pins and verifies its renderer. Consult the
+native publication profile and pinned PDF replay. The [assembled Markdown](archive/manuscript.md)
+is the generated text of the native manuscript. The [native Template integration](template-integration.md)
+documents how the release builder pins and verifies its renderer. Consult the
 [reproducibility guide](reproducibility.md) for scientific replay and acceptance.
 The synthetic examples and studies characterize the implementation under the
 declared designs. Their scope is separate from empirical findings or
