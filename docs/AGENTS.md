@@ -15,7 +15,8 @@ denominators. Trace changes to results through the [acceptance contract](reprodu
 and the producers it identifies.
 
 The native builder hashes immediate files in the manuscript source directory
-into the artifact manifest. Keep contributor guidance here, and use the
+into each new artifact manifest. Follow the
+[manuscript contributor guide](manuscript/AGENTS.md) and use the
 [reproduction procedure](../README.md#reproduce-the-research-artifacts) when
 changing a bound input. Treat the [assembled Markdown](archive/manuscript.md),
 root PDF, claim ledger and `output/manuscript/` as generated publication
