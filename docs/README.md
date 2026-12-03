@@ -48,7 +48,8 @@ The supplied published source paper is not redistributed.
 
 The [manuscript guide](manuscript/README.md) links the editable sections,
 native publication profile and pinned PDF replay. The [assembled Markdown](archive/manuscript.md)
-is the generated text of the native manuscript. The [native Template integration](template-integration.md)
+is the generated text of the native manuscript. The [archive guide](archive/README.md)
+maps that assembly and the initial authoring scaffold. The [native Template integration](template-integration.md)
 documents how the release builder pins and verifies its renderer. Consult the
 [reproducibility guide](reproducibility.md) for scientific replay and acceptance.
 The synthetic examples and studies characterize the implementation under the
