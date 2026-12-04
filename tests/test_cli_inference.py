@@ -3,9 +3,11 @@
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
+from threading import Thread
 
 import numpy as np
 import pytest
@@ -77,3 +79,45 @@ def test_unknown_vector_format(tmp_path: Path, extension: str) -> None:
     _ = path.write_text("1,2")
     with pytest.raises(ParameterError, match="vectors"):
         load_observations(path)
+
+
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="requires a POSIX named pipe")
+@pytest.mark.parametrize("command", ["analyze", "compare"])
+def test_hash_identifies_consumed_bytes_when_path_is_replaced(tmp_path: Path, command: str) -> None:
+    _ = _inputs(tmp_path)
+    source = tmp_path / "changing.csv"
+    original = b"1,2,3,4\n"
+    replacement = b"5,6,7,8\n"
+    os.mkfifo(source)
+
+    def replace_while_reading() -> None:
+        with source.open("wb") as writer:
+            _ = writer.write(original)
+            source.unlink()
+            _ = source.write_bytes(replacement)
+
+    writer = Thread(target=replace_while_reading, daemon=True)
+    writer.start()
+    if command == "analyze":
+        args = ["analyze", str(source), "--measure", "spectral_entropy"]
+        field = "input_file_sha256"
+    else:
+        args = [
+            "compare",
+            str(source),
+            str(tmp_path / "second.csv"),
+            "--config",
+            str(tmp_path / "config.json"),
+        ]
+        field = "first_file_sha256"
+    result = subprocess.run(  # noqa: S603 -- this interpreter and controlled temporary inputs
+        [sys.executable, "-m", "antropy_hd.cli", *args],
+        timeout=30,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    writer.join(timeout=2)
+    assert result.returncode == 0, result.stderr
+    assert source.read_bytes() == replacement
+    assert json.loads(result.stdout)[field] == hashlib.sha256(original).hexdigest()
