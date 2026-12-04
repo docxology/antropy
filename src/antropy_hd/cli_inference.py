@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
@@ -16,26 +17,36 @@ from antropy_hd.inference_models import PermutationConfig
 from antropy_hd.validation import as_real_array
 
 
-def load_observations(path: Path) -> NDArray[np.float64]:
-    """Accept only an explicit vector, never treating grid cells as inferred replicates."""
-    if path.suffix.lower() == ".npy":
-        array = as_real_array(np.load(path, allow_pickle=False))
-    elif path.suffix.lower() == ".csv":
-        array = as_real_array(np.loadtxt(path, delimiter=",", ndmin=1))
-    else:
+def _observations_and_digest(path: Path) -> tuple[NDArray[np.float64], str]:
+    suffix = path.suffix.lower()
+    if suffix not in {".npy", ".csv"}:
         raise ParameterError("input", "Inference inputs require .npy or .csv vectors")
+    content = path.read_bytes()
+    source = BytesIO(content)
+    if suffix == ".npy":
+        array = as_real_array(np.load(source, allow_pickle=False))
+    else:
+        array = as_real_array(np.loadtxt(source, delimiter=",", ndmin=1))
     if array.ndim != 1:
         raise ParameterError("input", "Inference requires one value per independent observation")
-    return array
+    return array, hashlib.sha256(content).hexdigest()
+
+
+def load_observations(path: Path) -> NDArray[np.float64]:
+    """Accept only an explicit vector, never treating grid cells as inferred replicates."""
+    return _observations_and_digest(path)[0]
 
 
 def compare_files(first: Path, second: Path, config_path: Path) -> dict[str, JsonValue]:
     """Bind both actual input files and the exact consumed immutable test configuration."""
-    config = PermutationConfig.model_validate_json(config_path.read_text(encoding="utf-8"))
-    result = permutation_test(load_observations(first), load_observations(second), config=config)
+    config_bytes = config_path.read_bytes()
+    config = PermutationConfig.model_validate_json(config_bytes)
+    first_values, first_digest = _observations_and_digest(first)
+    second_values, second_digest = _observations_and_digest(second)
+    result = permutation_test(first_values, second_values, config=config)
     return {
         "test": result.model_dump(mode="json"),
-        "first_file_sha256": hashlib.sha256(first.read_bytes()).hexdigest(),
-        "second_file_sha256": hashlib.sha256(second.read_bytes()).hexdigest(),
-        "config_file_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
+        "first_file_sha256": first_digest,
+        "second_file_sha256": second_digest,
+        "config_file_sha256": hashlib.sha256(config_bytes).hexdigest(),
     }
