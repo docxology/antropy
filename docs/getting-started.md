@@ -53,6 +53,9 @@ uv run --locked --python 3.14 antropy-hd batch data/demo-grid.csv --config data/
   --output work/quickstart/demo.json
 ```
 
+The input digest in the result identifies the same file bytes used for the calculation.
+For a two-sample comparison, this applies to both input vectors and their configuration.
+
 An existing output causes an error. `--overwrite` explicitly permits replacement;
 the default does not replace it. Keep exploratory results under a separate path
 such as `work/quickstart/` so the accepted research outputs retain their identity.
