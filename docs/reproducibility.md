@@ -35,6 +35,16 @@ also copies `output/pdf/antropy-methods.pdf` to the repository root as
 `antropy-methods.pdf`. Both copies are included in the manifest, and validation
 requires them to be byte-identical; a missing or differing root copy fails.
 
+The checked-in native manifest binds the source inputs and outputs from its
+publication build. Later edits to tracked code can invalidate those input hashes
+even when the manuscript and PDF stay byte-for-byte identical. For current-source
+acceptance, run the [full research reproduction commands](../README.md#reproduce-the-research-artifacts)
+in a disposable checkout and validate the newly generated manifest. For a reader
+check from the committed values and figures, use the
+[pinned standalone replay](template-adaptation.md#replay-the-pdf-from-the-checked-in-results).
+Its reports establish reader provenance for those inputs. The native validator
+separately checks that the source inputs match the native manifest.
+
 The v0.3.1 release refreshes manuscript rendering and its renderer receipt while
 retaining the scientific producer snapshots and their original execution
 identities. Rendering does not regenerate those studies. Consult the
