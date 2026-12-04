@@ -117,16 +117,17 @@ From the repository root, the public CLI produces strict JSON without creating
 the requested input array:
 
 ```sh
-uv sync --locked
-uv run --locked antropy-hd plan --shape '[64,80]' --config '{"measure":"hdse","embedding":{"shape":[2,1],"delay":[2,1],"stride":[1,2],"extend_axes":[0]},"match":{"block_size":16,"theiler":1}}'
-uv run --locked antropy-hd plan --shape '[128,128,128]'
-uv run --locked python examples/planning_and_counts.py
+uv sync --frozen --no-dev --python 3.14
+uv run --frozen --no-dev --python 3.14 antropy-hd plan --shape '[64,80]' --config '{"measure":"hdse","embedding":{"shape":[2,1],"delay":[2,1],"stride":[1,2],"extend_axes":[0]},"match":{"block_size":16,"theiler":1}}'
+uv run --frozen --no-dev --python 3.14 antropy-hd plan --shape '[128,128,128]'
+uv run --frozen --no-dev --python 3.14 --with PyYAML==6.0.4 python examples/planning_and_counts.py
 ```
 
 The default `benchmark_plan.yaml` specifies bounded shape/block sweeps, seeds,
 warmups, timed repetitions, geometry, matching and resource limits. Actual
 `hdse` calls use a monotonic clock; every timed repetition and platform metadata
-is retained. To create a separate measured receipt:
+is retained. Use the [provisioned development environment](reproducibility.md#native-environment-and-public-reader)
+to create a separate measured receipt:
 
 ```sh
 uv run --locked python scripts/benchmark_complexity.py --plan benchmark_plan.yaml --root work/benchmark-run
@@ -142,7 +143,7 @@ portable runtime promises.
 `study_plan.yaml` separately specifies replicated synthetic fields, tolerance
 sweeps, native/flattened analyses, fixed symbol cuts and an aggregate component-
 visit budget. Each actual configured request is planned before field allocation.
-An independent output directory can be produced and validated with:
+In the same environment, create and validate an independent output directory:
 
 ```sh
 mkdir -p work/study-run

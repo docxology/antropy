@@ -1,7 +1,9 @@
 # Contributing
 
-Use CPython 3.14 and `uv sync --locked --python 3.14`. Keep numerical source independent of
-manuscript and plotting infrastructure. Each estimator needs a primary-source
+Use the [public source quickstart](getting-started.md) for numerical CLI checks
+on CPython 3.14. Run the development suite and artifact checks in the
+[provisioned native environment](reproducibility.md#native-environment-and-public-reader). Keep numerical source
+independent of manuscript and plotting infrastructure. Each estimator needs a primary-source
 definition, explicit input meaning, units, normalization, degeneracy handling and
 resource policy. Spatial extensions must be labeled as extensions.
 
