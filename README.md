@@ -51,7 +51,7 @@ for populations, units and normalization.
 | Scale dependence | `multiscale_entropy` | [Multiscale boundaries](docs/methods-guide.md#multiscale-boundaries-and-result-states) |
 
 Symbolization, resource planning and replicate inference are additional APIs.
-Use `uv run --locked --python 3.14 antropy-hd methods` to inspect the installed registry and
+Use `uv run --frozen --no-dev --python 3.14 antropy-hd methods` to inspect the installed registry and
 [configuration and API](docs/configuration.md) to construct validated requests.
 HDSE retains native geometry; `sample_entropy` uses its documented 1D population.
 
@@ -59,15 +59,16 @@ HDSE retains native geometry; `sample_entropy` uses its documented 1D population
 
 The package requires Python 3.14 or newer. For release installation, use the
 [downloaded-wheel instructions](docs/releases.md#download-verify-and-install).
-The checkout defaults to Python 3.15 through `.python-version`. The source
-examples below select CPython 3.14 explicitly with [uv](https://docs.astral.sh/uv/).
+The checkout defaults to Python 3.15 through `.python-version`. The public source
+commands below use installed CPython 3.14 and [uv](https://docs.astral.sh/uv/) to
+install only the locked numerical package and its runtime dependencies.
 
 ```bash
-uv sync --locked --python 3.14
-uv run --locked --python 3.14 antropy-hd methods
-uv run --locked --python 3.14 antropy-hd analyze data/demo-grid.csv --measure hdse \
+uv sync --frozen --no-dev --python 3.14
+uv run --frozen --no-dev --python 3.14 antropy-hd methods
+uv run --frozen --no-dev --python 3.14 antropy-hd analyze data/demo-grid.csv --measure hdse \
   --parameters '{"embedding":{"shape":2},"match":{"tolerance":0.5}}'
-uv run --locked --python 3.14 antropy-hd batch data/demo-grid.csv --config data/example-batch.json \
+uv run --frozen --no-dev --python 3.14 antropy-hd batch data/demo-grid.csv --config data/example-batch.json \
   --output output/reports/demo.json
 ```
 
@@ -94,25 +95,26 @@ diagnostics. They remain distinguishable in strict JSON and analysis tables.
 Inspect a request before allocating a data array:
 
 ```bash
-uv run --locked --python 3.14 antropy-hd plan --shape '[64,80]' \
+uv run --frozen --no-dev --python 3.14 antropy-hd plan --shape '[64,80]' \
   --config '{"measure":"hdse","embedding":{"shape":[2,3],"stride":[2,2]},"match":{"block_size":32}}'
-uv run --locked --python 3.14 python examples/spatial_embeddings.py
-uv run --locked --python 3.14 python examples/fixed_alphabet.py
-uv run --locked --python 3.14 python examples/planning_and_counts.py
-uv run --locked --python 3.14 python examples/replicate_inference.py
+uv run --frozen --no-dev --python 3.14 --with PyYAML==6.0.4 python examples/spatial_embeddings.py
+uv run --frozen --no-dev --python 3.14 --with PyYAML==6.0.4 python examples/fixed_alphabet.py
+uv run --frozen --no-dev --python 3.14 --with PyYAML==6.0.4 python examples/planning_and_counts.py
+uv run --frozen --no-dev --python 3.14 --with PyYAML==6.0.4 python examples/replicate_inference.py
 ```
 
 The planner reports feasibility and violations rather than inventing runtime or
-whole-process memory predictions. See the [runnable examples](examples/README.md)
-for anisotropic geometry, exclusion sensitivity and fixed alphabet conventions.
+whole-process memory predictions. The YAML examples add PyYAML 6.0.4 to their
+command environment. The [example guide](examples/README.md) explains anisotropic
+geometry, exclusion sensitivity and fixed alphabet conventions.
 
 For custom designs, select a checked-in plan explicitly:
 
 ```bash
-uv run --locked --python 3.14 python examples/spatial_embeddings.py --plan examples/configs/spatial.yaml
-uv run --locked --python 3.14 python examples/fixed_alphabet.py --plan examples/configs/alphabet.yaml
-uv run --locked --python 3.14 python examples/planning_and_counts.py --plan examples/configs/planning.yaml
-uv run --locked --python 3.14 python examples/replicate_inference.py --plan examples/configs/inference.yaml
+uv run --frozen --no-dev --python 3.14 --with PyYAML==6.0.4 python examples/spatial_embeddings.py --plan examples/configs/spatial.yaml
+uv run --frozen --no-dev --python 3.14 --with PyYAML==6.0.4 python examples/fixed_alphabet.py --plan examples/configs/alphabet.yaml
+uv run --frozen --no-dev --python 3.14 --with PyYAML==6.0.4 python examples/planning_and_counts.py --plan examples/configs/planning.yaml
+uv run --frozen --no-dev --python 3.14 --with PyYAML==6.0.4 python examples/replicate_inference.py --plan examples/configs/inference.yaml
 ```
 
 The [quickstart](docs/getting-started.md) covers input files, safe output handling,
@@ -134,6 +136,13 @@ show the configured whole-field operating characteristics. Read them with the
 pointwise uncertainty and dependence across sample-size prefixes.
 
 ## Reproduce the research artifacts
+
+Use these commands in a development checkout with the authenticated Template VCS
+installation and system tools described in the
+[native environment guide](docs/reproducibility.md#native-environment-and-public-reader). Public readers can inspect
+the [checked-in manuscript](antropy-methods.pdf) and use the
+[pinned standalone replay](docs/template-adaptation.md#replay-the-pdf-from-the-checked-in-results)
+with the committed values and figures.
 
 ```bash
 uv run --locked --python 3.14 python scripts/run_experiments.py --plan config/experiment_plan.yaml
@@ -195,9 +204,10 @@ not claimed as replicated.
 ## Verification
 
 Verify downloaded release files against their accompanying checksums using the
-[release guide](docs/releases.md#download-verify-and-install). In a source checkout,
-run the development checks below; the [reproducibility contract](docs/reproducibility.md)
-describes numerical replay, artifact custody and separate rendered-PDF inspection.
+[release guide](docs/releases.md#download-verify-and-install). Run the development checks below in the provisioned
+[native environment](docs/reproducibility.md#native-environment-and-public-reader). The
+[reproducibility contract](docs/reproducibility.md) describes numerical replay,
+artifact custody and separate rendered-PDF inspection.
 
 ```bash
 uv run --locked --python 3.14 ruff check .

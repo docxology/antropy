@@ -1,5 +1,27 @@
 # Reproducibility and acceptance
 
+## Native environment and public reader
+
+The native manuscript and full development checks require an installation of
+Template from the VCS URL and exact commit pinned in [the lock](../uv.lock).
+The [hosted frozen sync](https://github.com/docxology/template/actions/runs/47323583663)
+reached a submodule checkout that required authentication and stopped. For full
+regeneration, use an already-provisioned environment with the pinned VCS
+installation and the toolchain in
+[the native workflow](../.github/workflows/verify.yml).
+
+A public Template wheel carries archive installation provenance. The native
+validator requires the recorded VCS URL and commit and checks the installed
+Python and Lua files against the package RECORD.
+
+Read the [retained manuscript](../antropy-methods.pdf) and its
+[provenance manifest](../output/provenance/manifest.json). The
+[pinned standalone replay](template-adaptation.md#replay-the-pdf-from-the-checked-in-results)
+uses the committed values and figures for a reader check. For the numerical CLI
+and runnable examples, use the [public source quickstart](getting-started.md).
+
+## Scientific producers and acceptance
+
 `config/experiment_plan.yaml` specifies the seed, input shapes, structures, tolerances,
 local embedding shape, signal period, mixture amplitude, histogram bins and
 resource budgets. The validated plan rejects extra fields, duplicate designs,
@@ -8,8 +30,8 @@ SeedSequence derived from the plan seed, shape and structure position; tolerance
 sweeps reuse the same field. Every plan field contributes to execution or a
 resource bound.
 
-Run the research commands in the README in order: baseline, replicated study,
-benchmark, prospective power study, manuscript build and validation. `study_plan.yaml` separately defines
+In the provisioned native environment, run the research commands in the README
+in order from the baseline through manuscript validation. `study_plan.yaml` separately defines
 paired replacement controls, independent trial seeds, fixed alphabet and native
 geometry; `benchmark_plan.yaml` defines real timed kernel requests. Their exact
 schemas and replay policies are documented in [study design](study-design.md).

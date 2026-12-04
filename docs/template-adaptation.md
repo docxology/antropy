@@ -17,8 +17,8 @@ synthetic entropy experiments; independent installed-wheel checks; an inspectabl
 Markdown manuscript; and a small standalone PDF renderer. That renderer has now
 been replaced by the actual canonical template infrastructure.
 
-The manuscript dependency is the public `research-project-template[rendering]`
-distribution from [docxology/template](https://github.com/docxology/template),
+The native manuscript depends on `research-project-template[rendering]`
+from [docxology/template](https://github.com/docxology/template),
 pinned at `d39f2478da2512b42ad961e98a5f3b854723f92e`. The exemplar is
 `projects/templates/template_code_project/manuscript`. The adapter invokes its
 real strict variable substitution and ordered Pandoc/LaTeX rendering APIs; it does
@@ -46,9 +46,11 @@ to verify the canonical source and configured PDF using the committed
 synthetic experiment values and exact figure files. It excludes archived TeX outputs from the source discovery pass. Run the replay in a
 disposable checkout because it writes generated copies under `output/`.
 
-At the pinned Template checkout, provision `uv sync --locked` and put compatible
-Pandoc, pandoc-crossref, XeLaTeX and BibTeX on `PATH`. Place a clean antropy
-checkout at `projects/working/antropy`. From the Template root:
+Use an already-provisioned environment in the pinned Template checkout with
+compatible Pandoc, pandoc-crossref, XeLaTeX and BibTeX on `PATH`. The
+[native environment guide](reproducibility.md#native-environment-and-public-reader) describes the separate
+antropy installation. Place a clean antropy checkout at
+`projects/working/antropy`. From the Template root:
 
 ```bash
 uv run --no-sync python - <<'PY'
