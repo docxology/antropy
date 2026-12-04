@@ -1,8 +1,10 @@
 # antropy engineering contract
 
-Use `uv sync --locked --python 3.14` and `uv run --locked --python 3.14`
-for the documented CPython 3.14 checks. The checkout default in
-[`.python-version`](.python-version) is 3.15. Preserve unrelated changes.
+Use the [public source quickstart](docs/getting-started.md) for numerical CLI
+and YAML examples on CPython 3.14. Run development and native manuscript checks
+in the [provisioned native environment](docs/reproducibility.md#native-environment-and-public-reader).
+The checkout default in [`.python-version`](.python-version) is 3.15.
+Preserve unrelated changes.
 The numerical core in `src/antropy_hd` has no manuscript, plotting, network, or
 repository infrastructure dependencies. The CLI is the file boundary; `scripts/`
 orchestrate research and validation. Manuscript sources live in `docs/manuscript/`.

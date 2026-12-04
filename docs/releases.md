@@ -104,18 +104,9 @@ The version command should print `0.3.1`. On Windows, substitute
 `.venv-antropy/Scripts/python.exe` for `.venv-antropy/bin/python`.
 The numerical package needs neither manuscript tooling nor a TeX installation.
 
-For configuration examples and research reproduction, extract the source
-distribution and use its locked development environment:
-
-```sh
-tar -xzf antropy_hd-0.3.1.tar.gz
-cd antropy_hd-0.3.1
-uv sync --locked
-uv run --locked python examples/spatial_embeddings.py --plan examples/configs/spatial.yaml
-uv run --locked python examples/fixed_alphabet.py --plan examples/configs/alphabet.yaml
-uv run --locked python examples/planning_and_counts.py --plan examples/configs/planning.yaml
-uv run --locked python examples/replicate_inference.py --plan examples/configs/inference.yaml
-```
+The source distribution includes the example scripts and their YAML plans.
+Use the [current source quickstart](getting-started.md) for the public scoped
+installation and runnable configuration examples.
 
 The [example guide](../examples/README.md) explains the emitted JSON and each
 plan's controls. [Configuration and API documentation](configuration.md) covers
@@ -139,7 +130,10 @@ distinguishes conditional rejection, unconditional rejection and unavailable
 decisions. Synthetic power curves do not certify biological sample sizes or
 transfer the source paper's scientific conclusions to new data.
 
-Follow the [README reproduction commands](../README.md#reproduce-the-research-artifacts)
+For the published result, read the [retained manuscript](../antropy-methods.pdf)
+and its [provenance manifest](../output/provenance/manifest.json). To regenerate
+in the [provisioned native environment](reproducibility.md#native-environment-and-public-reader), follow the
+[README reproduction commands](../README.md#reproduce-the-research-artifacts)
 in order. The manuscript uses the actual
 [docxology/template](https://github.com/docxology/template) provider, pinned in
 [`uv.lock`](../uv.lock), with its source identity verified against installed
