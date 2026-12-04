@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 from importlib.metadata import version as package_version
+from io import BytesIO
 from pathlib import Path
 from typing import Annotated
 
@@ -24,15 +25,24 @@ from antropy_hd.validation import as_real_array
 app = typer.Typer(no_args_is_help=True, help="Dimension-agnostic entropy analysis.")
 
 
+def _array_and_digest(path: Path) -> tuple[NDArray[np.float64], str]:
+    suffix = path.suffix.lower()
+    if suffix not in {".npy", ".csv"}:
+        raise ParameterError(
+            "input", "Input must be .npy (arbitrary dimensions) or .csv (two-dimensional grid)"
+        )
+    content = path.read_bytes()
+    source = BytesIO(content)
+    if suffix == ".npy":
+        array = as_real_array(np.load(source, allow_pickle=False))
+    else:
+        array = as_real_array(np.loadtxt(source, delimiter=",", ndmin=2))
+    return array, hashlib.sha256(content).hexdigest()
+
+
 def load_array(path: Path) -> NDArray[np.float64]:
     """Read numeric NPY without pickle, or a comma-separated two-dimensional grid."""
-    if path.suffix.lower() == ".npy":
-        return as_real_array(np.load(path, allow_pickle=False))
-    if path.suffix.lower() == ".csv":
-        return as_real_array(np.loadtxt(path, delimiter=",", ndmin=2))
-    raise ParameterError(
-        "input", "Input must be .npy (arbitrary dimensions) or .csv (two-dimensional grid)"
-    )
+    return _array_and_digest(path)[0]
 
 
 def emit(payload: JsonValue, output: Path | None, *, overwrite: bool) -> None:
@@ -48,9 +58,10 @@ def emit(payload: JsonValue, output: Path | None, *, overwrite: bool) -> None:
 
 def execute(input_path: Path, config: BatchConfig, output: Path | None, *, overwrite: bool) -> None:
     """Bind actual input file bytes to an analysis batch."""
-    result = run_batch(load_array(input_path), config)
+    array, digest = _array_and_digest(input_path)
+    result = run_batch(array, config)
     payload = result.model_dump(mode="json")
-    payload["input_file_sha256"] = hashlib.sha256(input_path.read_bytes()).hexdigest()
+    payload["input_file_sha256"] = digest
     emit(payload, output, overwrite=overwrite)
 
 
