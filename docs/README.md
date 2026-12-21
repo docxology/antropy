@@ -18,6 +18,7 @@ Documentation updates on `main` do not regenerate or replace those release asset
    geometry, units and interpretation; preserve undefined and infinite outcomes.
 3. [Configuration and API](configuration.md): configure embeddings and matches,
    understand CSV/NPY input and read the result/provenance fields.
+   The [API index](api/README.md) maps the package exports and CLI to source.
 4. [Computational work and memory](computational-complexity.md): inspect exact
    scheduled work, feasibility and the limits of the workspace guard.
 
