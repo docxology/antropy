@@ -31,6 +31,29 @@ configuration parsing and JSON output. The
 comparison. The [source quickstart](../getting-started.md) shows commands and
 examples for the locked numerical environment.
 
+| Command | Inputs and result |
+| --- | --- |
+| `version` | Prints the installed distribution version as text. |
+| `methods` | Prints a JSON map of registered method names and their expected input kinds. |
+| `analyze INPUT` | Reads one numeric CSV grid or NPY array. The default measure is `hdse`. `--parameters` takes a JSON object. The response is a batch envelope with one result under `results.analysis`. |
+| `batch INPUT --config FILE` | Reads the same array formats and a batch configuration JSON file. Results are keyed by analysis ID. |
+| `compare FIRST SECOND --config FILE` | Reads two one-dimensional observation vectors from CSV or NPY and a permutation configuration JSON file. The response contains `test` and the digests of the consumed files. |
+| `plan --shape JSON` | Takes axis lengths and an optional `--config` JSON object. Reports required work and resource feasibility without reading an observation array. A valid plan can return `feasible: false`. |
+
+JSON-producing commands print to stdout by default. `analyze`, `batch`,
+`compare` and `plan` accept `--output` and refuse to replace existing files
+unless `--overwrite` is set. Their handlers report input, validation and
+file errors on stderr with exit status `2`.
+
+An `EntropyResult` exposes `measure`, `value`, `status`, `n_observations`,
+`parameters`, and `diagnostics`. In strict JSON, both `undefined` and
+`infinite` carry `value: null`. Read the status to distinguish them.
+Invalid parameters can raise `ParameterError` in Python, and an exact
+request that exceeds a resource limit can raise `ResourceError`. Both
+derive from `AntropyError`, a `ValueError`. See the
+[result model](../../src/antropy_hd/models.py) and
+[configuration and input rules](../configuration.md).
+
 [Batch orchestration](../../src/antropy_hd/orchestration.py) connects the
 CLI's file-backed requests to numerical methods. The
 [workspace planning guide](../computational-complexity.md) covers the supported
