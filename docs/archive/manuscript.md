@@ -454,28 +454,28 @@ RSS or a universal memory guarantee.
 
 ## Empirical timing observations
 
-The recorded environment is Python 3.14.7, NumPy 2.5.3, macOS-27.0.1-arm64-arm-64bit-Mach-O, machine arm64. The configured plan uses 1 warmups and 3 measured repetitions per request; block sizes are 16, 64.
+The recorded environment is Python 3.15.2, NumPy 2.5.3, macOS-27.2.1-arm64-arm-64bit-Mach-O, machine arm64. The configured plan uses 1 warmups and 3 measured repetitions per request; block sizes are 16, 64.
 
 | Shape | Block | Median (s) | Sample SD (s) | Visits | Guard (B) |
 |---|---|---|---|---|---|
-| 4 x 4 x 4 | 16 | 0.000233416 | 3.24125e-05 | 2240 | 16768 |
-| 4 x 4 x 4 | 64 | 0.000179125 | 6.43296e-06 | 2240 | 16768 |
-| 6 x 6 | 16 | 0.000105208 | 2.92041e-06 | 3328 | 46976 |
-| 6 x 6 | 64 | 0.000101584 | 4.27311e-06 | 3328 | 46976 |
-| 6 x 6 x 6 | 16 | 0.000730875 | 4.06458e-06 | 89600 | 64512 |
-| 6 x 6 x 6 | 64 | 0.000358125 | 3.68909e-06 | 143360 | 678912 |
-| 8 x 8 x 8 | 16 | 0.00741188 | 0.000489106 | 875840 | 110720 |
-| 8 x 8 x 8 | 64 | 0.00221696 | 0.000139051 | 1041600 | 725120 |
-| 10 x 10 | 16 | 0.000394875 | 2.604e-05 | 33280 | 52736 |
-| 10 x 10 | 64 | 0.000279375 | 5.43607e-05 | 53248 | 667136 |
-| 14 x 14 | 16 | 0.00151417 | 8.36652e-05 | 149760 | 62336 |
-| 14 x 14 | 64 | 0.000536333 | 0.000197742 | 189696 | 676736 |
-| 32 | 16 | 0.000118458 | 8.8355e-06 | 3380 | 46496 |
-| 32 | 64 | 9.5167e-05 | 5.26603e-05 | 4500 | 149536 |
-| 64 | 16 | 0.00025375 | 5.37063e-05 | 12020 | 48032 |
-| 64 | 64 | 0.000103292 | 3.42341e-06 | 19220 | 622112 |
-| 96 | 16 | 0.000437917 | 8.76008e-06 | 25780 | 49568 |
-| 96 | 64 | 0.000261333 | 7.39915e-05 | 34580 | 663968 |
+| 4 x 4 x 4 | 16 | 0.000192584 | 2.80758e-05 | 2240 | 16768 |
+| 4 x 4 x 4 | 64 | 0.000174084 | 5.30193e-06 | 2240 | 16768 |
+| 6 x 6 | 16 | 0.000102666 | 5.82519e-06 | 3328 | 46976 |
+| 6 x 6 | 64 | 0.000100833 | 8.47048e-05 | 3328 | 46976 |
+| 6 x 6 x 6 | 16 | 0.000854209 | 4.99238e-05 | 89600 | 64512 |
+| 6 x 6 x 6 | 64 | 0.000374583 | 1.39124e-05 | 143360 | 678912 |
+| 8 x 8 x 8 | 16 | 0.0064095 | 0.000165547 | 875840 | 110720 |
+| 8 x 8 x 8 | 64 | 0.00211258 | 1.22276e-05 | 1041600 | 725120 |
+| 10 x 10 | 16 | 0.000380375 | 1.67622e-05 | 33280 | 52736 |
+| 10 x 10 | 64 | 0.000179 | 6.90509e-06 | 53248 | 667136 |
+| 14 x 14 | 16 | 0.0013385 | 0.000221691 | 149760 | 62336 |
+| 14 x 14 | 64 | 0.000536708 | 5.0018e-05 | 189696 | 676736 |
+| 32 | 16 | 0.000113541 | 8.00895e-06 | 3380 | 46496 |
+| 32 | 64 | 7.325e-05 | 4.24989e-06 | 4500 | 149536 |
+| 64 | 16 | 0.000226125 | 4.2342e-06 | 12020 | 48032 |
+| 64 | 64 | 9.8375e-05 | 2.09271e-06 | 19220 | 622112 |
+| 96 | 16 | 0.000416834 | 0.000147172 | 25780 | 49568 |
+| 96 | 64 | 0.000170709 | 1.43456e-05 | 34580 | 663968 |
 
 ![Measured runtime and configured deterministic work estimates. Host timings are diagnostic observations; exact scheduled counts and asymptotic terms have separate interpretations.](../../output/study/figures/cost-scaling.png){#fig:cost width=100%}
 
@@ -1404,7 +1404,7 @@ The title, author metadata, version, design, measurements, tables and figure
 paths are sourced from the validated publication profile, project manifest and
 generated reports. Template variables must all resolve before rendering. The
 shared implementation is [docxology/template](https://github.com/docxology/template), pinned at
-`d39f2478da2512b42ad961e98a5f3b854723f92e`, using the canonical `projects/templates/template_code_project/manuscript` conventions.
+`dcd575061f72389f4b8adebd3aa440ef375dc951`, using the canonical `projects/templates/template_code_project/manuscript` conventions.
 Actual installed Python and Lua source files are authenticated against their
 installer RECORD hashes. Pandoc, Pandoc-crossref, BibTeX and the selected LaTeX
 engine produce mathematical typesetting, resolved references and a real TOC.
@@ -1423,7 +1423,7 @@ alter those figures.
 ```text
 Results CSV SHA-256: a4104429035874774f07cb2ec816a1cd656504435f245754d730e3bc06526727
 Study CSV SHA-256: 493fd105d2410a1ac66c3bcf75e2a0313dc69e7b6ccd58625508454cc3ae57ce
-Study report SHA-256: e77af9a7e5a55ddca73d9f779e55cf5e715d60e77b0fadd7c93f91f409f425be
+Study report SHA-256: 8e97a3d52e0caae780937f12ed95bc926d0c5a0ce9e024c3a26b62685efb6d06
 ```
 
 \endgroup

@@ -4,7 +4,7 @@
 # dependencies = ["antropy-hd", "matplotlib>=3.10", "pyyaml>=6", "pypdf>=5", "typer>=0.16", "research-project-template[rendering]"]
 # [tool.uv.sources]
 # antropy-hd = { path = "..", editable = true }
-# research-project-template = { git = "https://github.com/docxology/template.git", rev = "d39f2478da2512b42ad961e98a5f3b854723f92e" }
+# research-project-template = { git = "https://github.com/docxology/template.git", rev = "dcd575061f72389f4b8adebd3aa440ef375dc951" }
 # ///
 # How to run: install uv at https://docs.astral.sh/uv/getting-started/installation/
 # Frozen project environment: uv run python scripts/validate_artifacts.py [OPTIONS]

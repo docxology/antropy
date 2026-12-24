@@ -81,4 +81,4 @@ reportUnnecessaryComparison = false
 reportUnnecessaryIsInstance = false
 
 [tool.uv.sources]
-research-project-template = { git = "https://github.com/docxology/template.git", rev = "d39f2478da2512b42ad961e98a5f3b854723f92e" }
+research-project-template = { git = "https://github.com/docxology/template.git", rev = "dcd575061f72389f4b8adebd3aa440ef375dc951" }

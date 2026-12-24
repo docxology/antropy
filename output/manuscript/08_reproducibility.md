@@ -36,7 +36,7 @@ The title, author metadata, version, design, measurements, tables and figure
 paths are sourced from the validated publication profile, project manifest and
 generated reports. Template variables must all resolve before rendering. The
 shared implementation is [docxology/template](https://github.com/docxology/template), pinned at
-`d39f2478da2512b42ad961e98a5f3b854723f92e`, using the canonical `projects/templates/template_code_project/manuscript` conventions.
+`dcd575061f72389f4b8adebd3aa440ef375dc951`, using the canonical `projects/templates/template_code_project/manuscript` conventions.
 Actual installed Python and Lua source files are authenticated against their
 installer RECORD hashes. Pandoc, Pandoc-crossref, BibTeX and the selected LaTeX
 engine produce mathematical typesetting, resolved references and a real TOC.
@@ -55,7 +55,7 @@ alter those figures.
 ```text
 Results CSV SHA-256: a4104429035874774f07cb2ec816a1cd656504435f245754d730e3bc06526727
 Study CSV SHA-256: 493fd105d2410a1ac66c3bcf75e2a0313dc69e7b6ccd58625508454cc3ae57ce
-Study report SHA-256: e77af9a7e5a55ddca73d9f779e55cf5e715d60e77b0fadd7c93f91f409f425be
+Study report SHA-256: 8e97a3d52e0caae780937f12ed95bc926d0c5a0ce9e024c3a26b62685efb6d06
 ```
 
 \endgroup
