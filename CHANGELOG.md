@@ -9,8 +9,8 @@
 - Run the CPython 3.14 minimum CI job with the locked development environment,
   `ruff`, `basedpyright` and the full non-native test suite while documenting
   the six native-rendering modules that remain in `contracts`.
-- Re-enable the hosted `verify` workflow and require its jobs before merging to
-  `main`.
+- Re-enable hosted GitHub Actions and the `verify` workflow, and require its
+  `contracts` and `minimum-python` checks before merging to `main`.
 - Verify the declared CPython 3.14 minimum with a lightweight numerical and CLI
   CI job while the full verification job continues on the checkout's CPython 3.15
   interpreter.
