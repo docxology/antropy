@@ -66,3 +66,38 @@ jobs:
             work/source-coverage.json
             dist/*
           if-no-files-found: error
+  minimum-python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.5'
+          enable-cache: true
+      - run: uv python install 3.14
+      - run: uv sync --frozen --no-dev --python 3.14
+      - name: Assert declared CPython 3.14 minimum
+        run: uv run --frozen --no-dev --python 3.14 python -c 'import sys; assert sys.version_info[:2] == (3, 14), sys.version'
+      - name: Numerical and CLI tests on CPython 3.14
+        run: >-
+          uv run --frozen --no-dev --python 3.14 --with pytest pytest
+          tests/test_hdse.py
+          tests/test_information.py
+          tests/test_complexity.py
+          tests/test_cli.py
+          tests/test_cli_inference.py
+          tests/test_inference.py
+          tests/test_inference_intervals.py
+          tests/test_inference_validation.py
+          tests/test_orchestration.py
+          tests/test_spectral.py
+          tests/test_ordinal.py
+          tests/test_multiscale.py
+          tests/test_symbolization.py
+          tests/test_statistical.py
+          -q
+      - name: CLI smoke check on CPython 3.14
+        run: |
+          uv run --frozen --no-dev --python 3.14 antropy-hd version
+          uv run --frozen --no-dev --python 3.14 antropy-hd methods
