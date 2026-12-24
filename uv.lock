@@ -63,7 +63,7 @@ dev = [
     { name = "pytest-cov", specifier = ">=7" },
     { name = "pyyaml", specifier = ">=6" },
     { name = "reportlab", specifier = ">=4" },
-    { name = "research-project-template", extras = ["rendering"], git = "https://github.com/docxology/template.git?rev=d39f2478da2512b42ad961e98a5f3b854723f92e" },
+    { name = "research-project-template", extras = ["rendering"], git = "https://github.com/docxology/template.git?rev=dcd575061f72389f4b8adebd3aa440ef375dc951" },
     { name = "ruff", specifier = ">=0.12" },
 ]
 
@@ -1141,21 +1141,21 @@ wheels = [
 
 [[package]]
 name = "research-project-template"
-version = "3.8.0"
-source = { git = "https://github.com/docxology/template.git?rev=d39f2478da2512b42ad961e98a5f3b854723f92e#d39f2478da2512b42ad961e98a5f3b854723f92e" }
+version = "5.3.0"
+source = { git = "https://github.com/docxology/template.git?rev=dcd575061f72389f4b8adebd3aa440ef375dc951#dcd575061f72389f4b8adebd3aa440ef375dc951" }
 dependencies = [
     { name = "defusedxml" },
     { name = "markdown-it-py" },
     { name = "matplotlib" },
     { name = "numpy" },
     { name = "pillow" },
+    { name = "pypdf" },
     { name = "pyyaml" },
 ]
 
 [package.optional-dependencies]
 rendering = [
     { name = "pdfplumber" },
-    { name = "pypdf" },
     { name = "reportlab" },
 ]
 

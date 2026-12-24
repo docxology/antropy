@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Final
 
+from infrastructure.core.exceptions import RenderingError
 from infrastructure.rendering.config import RenderingConfig
 from infrastructure.rendering.pdf_renderer import PDFRenderer
 from pypdf import PdfReader
@@ -114,9 +115,12 @@ def render_pdf(root: Path, markdown: str, destination: Path) -> None:
         latex_compiler=context.profile.compiler,
     )
     with build_epoch(context.profile.date) as epoch:
-        rendered = PDFRenderer(configuration).render_combined(
-            sources, directory, project_name=context.profile.document_id
-        )
+        try:
+            rendered = PDFRenderer(configuration).render_combined(
+                sources, directory, project_name=context.profile.document_id
+            )
+        except RenderingError as error:
+            raise ParameterError("renderer", str(error)) from error
     validate_latex_output(rendered.parent / "_combined_manuscript.log")
     for suffix in ("tex", "toc", "log", "bbl", "blg"):
         source = rendered.parent / f"_combined_manuscript.{suffix}"

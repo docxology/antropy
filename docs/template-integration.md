@@ -3,7 +3,7 @@
 The build imports `infrastructure.rendering.pdf_renderer.PDFRenderer` from the
 `research-project-template[rendering]` Git dependency pinned in `pyproject.toml`
 and `uv.lock`. Its upstream repository is `docxology/template`, source revision
-`d39f2478da2512b42ad961e98a5f3b854723f92e`. The canonical authoring exemplar at
+`dcd575061f72389f4b8adebd3aa440ef375dc951`. The canonical authoring exemplar at
 that revision is `projects/templates/template_code_project/manuscript`.
 The separate `template_code_project` scaffold remains attributed in the project
 adaptation record; neither external checkout is modified by this integration.

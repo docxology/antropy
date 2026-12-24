@@ -164,14 +164,14 @@
   pdfcreator={LaTeX via pandoc}}
 
 \ifXeTeX
-\special{pdf:trailerid [ <d947aa2552c35d2d24eba698020eb8bf> <d947aa2552c35d2d24eba698020eb8bf> ]}
+\special{pdf:trailerid [ <62ab1b81625917a76e7efd058894c079> <62ab1b81625917a76e7efd058894c079> ]}
 \fi
 \ifPDFTeX
 \pdftrailerid{}
-\pdftrailer{/ID [ <d947aa2552c35d2d24eba698020eb8bf> <d947aa2552c35d2d24eba698020eb8bf> ]}
+\pdftrailer{/ID [ <62ab1b81625917a76e7efd058894c079> <62ab1b81625917a76e7efd058894c079> ]}
 \fi
 \ifLuaTeX
-\pdfvariable trailerid {[ <d947aa2552c35d2d24eba698020eb8bf> <d947aa2552c35d2d24eba698020eb8bf> ]}
+\pdfvariable trailerid {[ <62ab1b81625917a76e7efd058894c079> <62ab1b81625917a76e7efd058894c079> ]}
 \fi
 
 \title{antropy: native multidimensional entropy and configurable
@@ -179,9 +179,24 @@ complexity analysis}
 \author{Daniel Ari Friedman}
 \date{}
 
-\IfFileExists{seqsplit.sty}{\usepackage{seqsplit}}{\newcommand{\seqsplit}[1]{#1}}
-\protected\def\breakseq#1{\seqsplit{#1}}
-\protected\def\breaktt#1{\begingroup\ttfamily\seqsplit{#1}\endgroup}
+\IfFileExists{seqsplit.sty}{\usepackage{seqsplit}}{}
+\providecommand{\seqsplit}[1]{#1}
+\ExplSyntaxOn
+\tl_new:N \l_tpl_brk_tl
+\cs_new_protected:Npn \tpl_break_punct:n #1
+  {
+    \tl_set:Nn \l_tpl_brk_tl {#1}
+    \regex_replace_all:nnN { ([A-Za-z0-9]{27,}) } { \c{seqsplit}\cB\{\1\cE\} } \l_tpl_brk_tl
+    \tl_replace_all:Nnn \l_tpl_brk_tl { / } { / \allowbreak }
+    \tl_replace_all:Nnn \l_tpl_brk_tl { \_ } { \_ \allowbreak }
+    \tl_replace_all:Nnn \l_tpl_brk_tl { . } { . \allowbreak }
+    \tl_replace_all:Nnn \l_tpl_brk_tl { - } { - \allowbreak }
+    \tl_replace_all:Nnn \l_tpl_brk_tl { : } { : \allowbreak }
+    \tl_use:N \l_tpl_brk_tl
+  }
+\protected\def\breakseq#1{\tpl_break_punct:n {#1}}
+\protected\def\breaktt#1{\begingroup\ttfamily\tpl_break_punct:n {#1}\endgroup}
+\ExplSyntaxOff
 \title{antropy: native multidimensional entropy and configurable complexity analysis}
 \author{Daniel Ari Friedman\\\footnotesize{Active Inference Institute}\\\footnotesize{\texttt{daniel@activeinference.institute}}}
 \date{}
@@ -210,6 +225,10 @@ complexity analysis}
 \setcounter{secnumdepth}{3}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 \renewcommand{\bibsection}{}
+
+\usepackage{fvextra}
+\fvset{breaklines=true,breakanywhere=true,breaknonspaceingroup=true,breaksymbolleft={},breaksymbolright={},breakanywheresymbolpre={},breakanywheresymbolpost={}}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{}
 
 \begin{document}
 \begin{titlepage}
@@ -362,11 +381,14 @@ observations have separate meanings.
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Registered estimator
+R\penalty1000{}e\penalty1000{}g\penalty1000{}i\penalty1000{}s\penalty1000{}t\penalty1000{}e\penalty1000{}r\penalty1000{}e\penalty1000{}d
+e\penalty1000{}s\penalty1000{}t\penalty1000{}i\penalty1000{}m\penalty1000{}a\penalty1000{}t\penalty1000{}o\penalty1000{}r
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Input meaning
+I\penalty1000{}n\penalty1000{}p\penalty1000{}u\penalty1000{}t
+m\penalty1000{}e\penalty1000{}a\penalty1000{}n\penalty1000{}i\penalty1000{}n\penalty1000{}g
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Configured arguments
+C\penalty1000{}o\penalty1000{}n\penalty1000{}f\penalty1000{}i\penalty1000{}g\penalty1000{}u\penalty1000{}r\penalty1000{}e\penalty1000{}d
+a\penalty1000{}r\penalty1000{}g\penalty1000{}u\penalty1000{}m\penalty1000{}e\penalty1000{}n\penalty1000{}t\penalty1000{}s
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -633,9 +655,10 @@ the actual stored plan.
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Control
+C\penalty1000{}o\penalty1000{}n\penalty1000{}t\penalty1000{}r\penalty1000{}o\penalty1000{}l
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Configured value
+C\penalty1000{}o\penalty1000{}n\penalty1000{}f\penalty1000{}i\penalty1000{}g\penalty1000{}u\penalty1000{}r\penalty1000{}e\penalty1000{}d
+v\penalty1000{}a\penalty1000{}l\penalty1000{}u\penalty1000{}e
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -694,7 +717,10 @@ inferred from a plot.
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Illustrative generated fields from the stored synthetic design. Full inputs and seeds are preserved separately from their visual examples.}]{../figures/input-fields.png}
+\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Illustrative
+generated fields from the stored synthetic design. Full inputs and seeds
+are preserved separately from their visual
+examples.}]{../figures/input-fields.png}
 \caption{Illustrative generated fields from the stored synthetic design.
 Full inputs and seeds are preserved separately from their visual
 examples.}\label{fig:inputs}
@@ -746,12 +772,16 @@ complexity report.
 Here flat denotes row-major flattened observations; maximum and
 histogram denote the distance passes.
 
-\begingroup\small\setlength{\tabcolsep}{8pt}
+\textbackslash begingroup\small\setlength{\tabcolsep}{8pt}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}llrrrrr@{}}
 \toprule\noalign{}
-Input & Stage & \(n\) & \(q\) & Pairs & Visits & Guard (B) \\
+I\penalty1000{}n\penalty1000{}p\penalty1000{}u\penalty1000{}t &
+S\penalty1000{}t\penalty1000{}a\penalty1000{}g\penalty1000{}e & \(n\) &
+\(q\) & P\penalty1000{}a\penalty1000{}i\penalty1000{}r\penalty1000{}s &
+V\penalty1000{}i\penalty1000{}s\penalty1000{}i\penalty1000{}t\penalty1000{}s
+& G\penalty1000{}u\penalty1000{}a\penalty1000{}r\penalty1000{}d (B) \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -780,7 +810,7 @@ Input & Stage & \(n\) & \(q\) & Pairs & Visits & Guard (B) \\
 \end{longtable}
 }
 
-\endgroup
+\textbackslash endgroup
 
 Guard bytes cover the controlled template and pair workspace.
 Caller-owned input arrays, file loading, standard-deviation temporaries,
@@ -792,43 +822,54 @@ guarantee.
 \subsection{Empirical timing
 observations}\label{empirical-timing-observations}
 
-The recorded environment is Python 3.14.7, NumPy 2.5.3,
-macOS-27.0.1-arm64-arm-64bit-Mach-O, machine arm64. The configured plan
+The recorded environment is Python 3.15.2, NumPy 2.5.3,
+macOS-27.2.1-arm64-arm-64bit-Mach-O, machine arm64. The configured plan
 uses 1 warmups and 3 measured repetitions per request; block sizes are
 16, 64.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}llllll@{}}
 \toprule\noalign{}
-Shape & Block & Median (s) & Sample SD (s) & Visits & Guard (B) \\
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e &
+B\penalty1000{}l\penalty1000{}o\penalty1000{}c\penalty1000{}k &
+M\penalty1000{}e\penalty1000{}d\penalty1000{}i\penalty1000{}a\penalty1000{}n
+(s) &
+S\penalty1000{}a\penalty1000{}m\penalty1000{}p\penalty1000{}l\penalty1000{}e
+SD (s) &
+V\penalty1000{}i\penalty1000{}s\penalty1000{}i\penalty1000{}t\penalty1000{}s
+& G\penalty1000{}u\penalty1000{}a\penalty1000{}r\penalty1000{}d (B) \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-4 x 4 x 4 & 16 & 0.000233416 & 3.24125e-05 & 2240 & 16768 \\
-4 x 4 x 4 & 64 & 0.000179125 & 6.43296e-06 & 2240 & 16768 \\
-6 x 6 & 16 & 0.000105208 & 2.92041e-06 & 3328 & 46976 \\
-6 x 6 & 64 & 0.000101584 & 4.27311e-06 & 3328 & 46976 \\
-6 x 6 x 6 & 16 & 0.000730875 & 4.06458e-06 & 89600 & 64512 \\
-6 x 6 x 6 & 64 & 0.000358125 & 3.68909e-06 & 143360 & 678912 \\
-8 x 8 x 8 & 16 & 0.00741188 & 0.000489106 & 875840 & 110720 \\
-8 x 8 x 8 & 64 & 0.00221696 & 0.000139051 & 1041600 & 725120 \\
-10 x 10 & 16 & 0.000394875 & 2.604e-05 & 33280 & 52736 \\
-10 x 10 & 64 & 0.000279375 & 5.43607e-05 & 53248 & 667136 \\
-14 x 14 & 16 & 0.00151417 & 8.36652e-05 & 149760 & 62336 \\
-14 x 14 & 64 & 0.000536333 & 0.000197742 & 189696 & 676736 \\
-32 & 16 & 0.000118458 & 8.8355e-06 & 3380 & 46496 \\
-32 & 64 & 9.5167e-05 & 5.26603e-05 & 4500 & 149536 \\
-64 & 16 & 0.00025375 & 5.37063e-05 & 12020 & 48032 \\
-64 & 64 & 0.000103292 & 3.42341e-06 & 19220 & 622112 \\
-96 & 16 & 0.000437917 & 8.76008e-06 & 25780 & 49568 \\
-96 & 64 & 0.000261333 & 7.39915e-05 & 34580 & 663968 \\
+4 x 4 x 4 & 16 & 0.000192584 & 2.80758e-05 & 2240 & 16768 \\
+4 x 4 x 4 & 64 & 0.000174084 & 5.30193e-06 & 2240 & 16768 \\
+6 x 6 & 16 & 0.000102666 & 5.82519e-06 & 3328 & 46976 \\
+6 x 6 & 64 & 0.000100833 & 8.47048e-05 & 3328 & 46976 \\
+6 x 6 x 6 & 16 & 0.000854209 & 4.99238e-05 & 89600 & 64512 \\
+6 x 6 x 6 & 64 & 0.000374583 & 1.39124e-05 & 143360 & 678912 \\
+8 x 8 x 8 & 16 & 0.0064095 & 0.000165547 & 875840 & 110720 \\
+8 x 8 x 8 & 64 & 0.00211258 & 1.22276e-05 & 1041600 & 725120 \\
+10 x 10 & 16 & 0.000380375 & 1.67622e-05 & 33280 & 52736 \\
+10 x 10 & 64 & 0.000179 & 6.90509e-06 & 53248 & 667136 \\
+14 x 14 & 16 & 0.0013385 & 0.000221691 & 149760 & 62336 \\
+14 x 14 & 64 & 0.000536708 & 5.0018e-05 & 189696 & 676736 \\
+32 & 16 & 0.000113541 & 8.00895e-06 & 3380 & 46496 \\
+32 & 64 & 7.325e-05 & 4.24989e-06 & 4500 & 149536 \\
+64 & 16 & 0.000226125 & 4.2342e-06 & 12020 & 48032 \\
+64 & 64 & 9.8375e-05 & 2.09271e-06 & 19220 & 622112 \\
+96 & 16 & 0.000416834 & 0.000147172 & 25780 & 49568 \\
+96 & 64 & 0.000170709 & 1.43456e-05 & 34580 & 663968 \\
 \end{longtable}
 }
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Measured runtime and configured deterministic work estimates. Host timings are diagnostic observations; exact scheduled counts and asymptotic terms have separate interpretations.}]{../figures/cost-scaling.png}
+\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Measured
+runtime and configured deterministic work estimates. Host timings are
+diagnostic observations; exact scheduled counts and asymptotic terms
+have separate
+interpretations.}]{../figures/cost-scaling.png}
 \caption{Measured runtime and configured deterministic work estimates.
 Host timings are diagnostic observations; exact scheduled counts and
 asymptotic terms have separate interpretations.}\label{fig:cost}
@@ -851,7 +892,10 @@ infinite. Its HDSE values are displayed directly from the stored CSV.
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lllll@{}}
 \toprule\noalign{}
-Shape & Field & \(r\) & HDSE (nats) & Status \\
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e &
+F\penalty1000{}i\penalty1000{}e\penalty1000{}l\penalty1000{}d & \(r\) &
+H\penalty1000{}D\penalty1000{}S\penalty1000{}E (nats) &
+S\penalty1000{}t\penalty1000{}a\penalty1000{}t\penalty1000{}u\penalty1000{}s \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -888,7 +932,10 @@ Shape & Field & \(r\) & HDSE (nats) & Status \\
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Baseline HDSE tolerance demonstration. Finite estimates are plotted; undefined and infinite estimates remain annotated and recorded in the table.}]{../figures/hdse-tolerance.png}
+\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Baseline
+HDSE tolerance demonstration. Finite estimates are plotted; undefined
+and infinite estimates remain annotated and recorded in the
+table.}]{../figures/hdse-tolerance.png}
 \caption{Baseline HDSE tolerance demonstration. Finite estimates are
 plotted; undefined and infinite estimates remain annotated and recorded
 in the table.}\label{fig:baseline}
@@ -905,7 +952,10 @@ mean or SD; it does not denote zero entropy.
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lllllll@{}}
 \toprule\noalign{}
-Shape & \(p\) & \(r\) & Mean & SD & Finite/n & U/I \\
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e & \(p\) &
+\(r\) & M\penalty1000{}e\penalty1000{}a\penalty1000{}n & SD &
+F\penalty1000{}i\penalty1000{}n\penalty1000{}i\penalty1000{}t\penalty1000{}e\penalty1000{}/\penalty1000{}n
+& U\penalty1000{}/\penalty1000{}I \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -960,7 +1010,11 @@ Shape & \(p\) & \(r\) & Mean & SD & Finite/n & U/I \\
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Native HDSE across Bernoulli replacement probabilities and configured radii. Finite conditional summaries are accompanied by outcome counts; variability is across generated fields, not template pairs.}]{../figures/mix-entropy.png}
+\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Native
+HDSE across Bernoulli replacement probabilities and configured radii.
+Finite conditional summaries are accompanied by outcome counts;
+variability is across generated fields, not template
+pairs.}]{../figures/mix-entropy.png}
 \caption{Native HDSE across Bernoulli replacement probabilities and
 configured radii. Finite conditional summaries are accompanied by
 outcome counts; variability is across generated fields, not template
@@ -969,7 +1023,10 @@ pairs.}\label{fig:mix}
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Finite, undefined and infinite outcomes across the replicated design. These statuses are retained rather than imputed as zero.}]{../figures/degeneracy.png}
+\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Finite,
+undefined and infinite outcomes across the replicated design. These
+statuses are retained rather than imputed as
+zero.}]{../figures/degeneracy.png}
 \caption{Finite, undefined and infinite outcomes across the replicated
 design. These statuses are retained rather than imputed as
 zero.}\label{fig:degeneracy}
@@ -984,7 +1041,11 @@ valid.
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Base and extended template matching probabilities from observed pair counts. Sparse extended matches explain finite-sample degeneracy without reinterpreting it as zero entropy.}]{../figures/match-probability.png}
+\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Base
+and extended template matching probabilities from observed pair counts.
+Sparse extended matches explain finite-sample degeneracy without
+reinterpreting it as zero
+entropy.}]{../figures/match-probability.png}
 \caption{Base and extended template matching probabilities from observed
 pair counts. Sparse extended matches explain finite-sample degeneracy
 without reinterpreting it as zero entropy.}\label{fig:matches}
@@ -996,7 +1057,11 @@ representations}\label{structured-controls-and-alternative-representations}
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lllllll@{}}
 \toprule\noalign{}
-Shape & Control & \(r\) & Mean & SD & Finite/n & U/I \\
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e &
+C\penalty1000{}o\penalty1000{}n\penalty1000{}t\penalty1000{}r\penalty1000{}o\penalty1000{}l
+& \(r\) & M\penalty1000{}e\penalty1000{}a\penalty1000{}n & SD &
+F\penalty1000{}i\penalty1000{}n\penalty1000{}i\penalty1000{}t\penalty1000{}e\penalty1000{}/\penalty1000{}n
+& U\penalty1000{}/\penalty1000{}I \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -1051,7 +1116,11 @@ Shape & Control & \(r\) & Mean & SD & Finite/n & U/I \\
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Native spatial HDSE and row-major flattened sample entropy. Their template feature counts and extension geometries differ; the comparison does not isolate flattening alone.}]{../figures/native-v-flattened.png}
+\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Native
+spatial HDSE and row-major flattened sample entropy. Their template
+feature counts and extension geometries differ; the comparison does not
+isolate flattening
+alone.}]{../figures/native-v-flattened.png}
 \caption{Native spatial HDSE and row-major flattened sample entropy.
 Their template feature counts and extension geometries differ; the
 comparison does not isolate flattening alone.}\label{fig:geometry}
@@ -1073,7 +1142,13 @@ complexity.
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lllllll@{}}
 \toprule\noalign{}
-Shape & \(p\) & Estimator & Finite mean & SD & Finite/n & U/I \\
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e & \(p\) &
+E\penalty1000{}s\penalty1000{}t\penalty1000{}i\penalty1000{}m\penalty1000{}a\penalty1000{}t\penalty1000{}o\penalty1000{}r
+&
+F\penalty1000{}i\penalty1000{}n\penalty1000{}i\penalty1000{}t\penalty1000{}e
+m\penalty1000{}e\penalty1000{}a\penalty1000{}n & SD &
+F\penalty1000{}i\penalty1000{}n\penalty1000{}i\penalty1000{}t\penalty1000{}e\penalty1000{}/\penalty1000{}n
+& U\penalty1000{}/\penalty1000{}I \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -1158,7 +1233,11 @@ Shape & \(p\) & Estimator & Finite mean & SD & Finite/n & U/I \\
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Normalized Shannon entropy and Jensen-Shannon statistical complexity of the complete configured fixed-bin amplitude alphabet. This is a descriptive distributional extension, not a causal ordinal classification.}]{../figures/entropy-complexity.png}
+\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Normalized
+Shannon entropy and Jensen-Shannon statistical complexity of the
+complete configured fixed-bin amplitude alphabet. This is a descriptive
+distributional extension, not a causal ordinal
+classification.}]{../figures/entropy-complexity.png}
 \caption{Normalized Shannon entropy and Jensen-Shannon statistical
 complexity of the complete configured fixed-bin amplitude alphabet. This
 is a descriptive distributional extension, not a causal ordinal
@@ -1198,7 +1277,9 @@ holm. The declared estimators are Native HDSE (r=2.5), Native HDSE
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}llll@{}}
 \toprule\noalign{}
-Scenario & Role & First \(p\) & Second \(p\) \\
+S\penalty1000{}c\penalty1000{}e\penalty1000{}n\penalty1000{}a\penalty1000{}r\penalty1000{}i\penalty1000{}o
+& R\penalty1000{}o\penalty1000{}l\penalty1000{}e & First \(p\) & Second
+\(p\) \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -1212,7 +1293,10 @@ Large replacement contrast & alternative & 0.25 & 0.75 \\
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}ll@{}}
 \toprule\noalign{}
-Control & Configured value \\
+C\penalty1000{}o\penalty1000{}n\penalty1000{}t\penalty1000{}r\penalty1000{}o\penalty1000{}l
+&
+C\penalty1000{}o\penalty1000{}n\penalty1000{}f\penalty1000{}i\penalty1000{}g\penalty1000{}u\penalty1000{}r\penalty1000{}e\penalty1000{}d
+v\penalty1000{}a\penalty1000{}l\penalty1000{}u\penalty1000{}e \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -1242,7 +1326,11 @@ max report bytes & 95000000 \\
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}ll@{}}
 \toprule\noalign{}
-Inference control & Configured value \\
+I\penalty1000{}n\penalty1000{}f\penalty1000{}e\penalty1000{}r\penalty1000{}e\penalty1000{}n\penalty1000{}c\penalty1000{}e
+c\penalty1000{}o\penalty1000{}n\penalty1000{}t\penalty1000{}r\penalty1000{}o\penalty1000{}l
+&
+C\penalty1000{}o\penalty1000{}n\penalty1000{}f\penalty1000{}i\penalty1000{}g\penalty1000{}u\penalty1000{}r\penalty1000{}e\penalty1000{}d
+v\penalty1000{}a\penalty1000{}l\penalty1000{}u\penalty1000{}e \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -1341,7 +1429,14 @@ precision.
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}llllll@{}}
 \toprule\noalign{}
-\(n\) & Allocations & Evaluated & Mode & Work & Grid increment \\
+\(n\) &
+A\penalty1000{}l\penalty1000{}l\penalty1000{}o\penalty1000{}c\penalty1000{}a\penalty1000{}t\penalty1000{}i\penalty1000{}o\penalty1000{}n\penalty1000{}s
+&
+E\penalty1000{}v\penalty1000{}a\penalty1000{}l\penalty1000{}u\penalty1000{}a\penalty1000{}t\penalty1000{}e\penalty1000{}d
+& M\penalty1000{}o\penalty1000{}d\penalty1000{}e &
+W\penalty1000{}o\penalty1000{}r\penalty1000{}k &
+G\penalty1000{}r\penalty1000{}i\penalty1000{}d
+i\penalty1000{}n\penalty1000{}c\penalty1000{}r\penalty1000{}e\penalty1000{}m\penalty1000{}e\penalty1000{}n\penalty1000{}t \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -1364,7 +1459,14 @@ group sizes.
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}llll@{}}
 \toprule\noalign{}
-\(n\) & Two-sided p floor & First threshold & Rejection by floor \\
+\(n\) &
+T\penalty1000{}w\penalty1000{}o\penalty1000{}-\penalty1000{}s\penalty1000{}i\penalty1000{}d\penalty1000{}e\penalty1000{}d
+p f\penalty1000{}l\penalty1000{}o\penalty1000{}o\penalty1000{}r &
+F\penalty1000{}i\penalty1000{}r\penalty1000{}s\penalty1000{}t
+t\penalty1000{}h\penalty1000{}r\penalty1000{}e\penalty1000{}s\penalty1000{}h\penalty1000{}o\penalty1000{}l\penalty1000{}d
+&
+R\penalty1000{}e\penalty1000{}j\penalty1000{}e\penalty1000{}c\penalty1000{}t\penalty1000{}i\penalty1000{}o\penalty1000{}n
+by f\penalty1000{}l\penalty1000{}o\penalty1000{}o\penalty1000{}r \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -1376,7 +1478,9 @@ group sizes.
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}ll@{}}
 \toprule\noalign{}
-Scheduled resource & Count \\
+S\penalty1000{}c\penalty1000{}h\penalty1000{}e\penalty1000{}d\penalty1000{}u\penalty1000{}l\penalty1000{}e\penalty1000{}d
+r\penalty1000{}e\penalty1000{}s\penalty1000{}o\penalty1000{}u\penalty1000{}r\penalty1000{}c\penalty1000{}e
+& C\penalty1000{}o\penalty1000{}u\penalty1000{}n\penalty1000{}t \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -1389,7 +1493,7 @@ Peak live pool arrays (bytes) & 53760 \\
 \end{longtable}
 }
 
-\begingroup\small
+\textbackslash begingroup\small
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1398,7 +1502,7 @@ Peak live pool arrays (bytes) & 53760 \\
 \end{Highlighting}
 \end{Shaded}
 
-\endgroup
+\textbackslash endgroup
 
 Sample-size comparisons reuse prefixes of each maximum-size subject
 pool. Within a given cell, outer repetitions use separate streams;
@@ -1488,17 +1592,18 @@ target is attained.
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1666}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Shape
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \(n\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Method
+M\penalty1000{}e\penalty1000{}t\penalty1000{}h\penalty1000{}o\penalty1000{}d
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Available/R
+A\penalty1000{}v\penalty1000{}a\penalty1000{}i\penalty1000{}l\penalty1000{}a\penalty1000{}b\penalty1000{}l\penalty1000{}e\penalty1000{}/\penalty1000{}R
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Rejects/R
+R\penalty1000{}e\penalty1000{}j\penalty1000{}e\penalty1000{}c\penalty1000{}t\penalty1000{}s\penalty1000{}/\penalty1000{}R
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Unconditional {[}CI{]}
+U\penalty1000{}n\penalty1000{}c\penalty1000{}o\penalty1000{}n\penalty1000{}d\penalty1000{}i\penalty1000{}t\penalty1000{}i\penalty1000{}o\penalty1000{}n\penalty1000{}a\penalty1000{}l
+{[}CI{]}
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -1577,17 +1682,18 @@ contrast}\label{moderate-replacement-contrast}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1666}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Shape
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \(n\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Method
+M\penalty1000{}e\penalty1000{}t\penalty1000{}h\penalty1000{}o\penalty1000{}d
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Available/R
+A\penalty1000{}v\penalty1000{}a\penalty1000{}i\penalty1000{}l\penalty1000{}a\penalty1000{}b\penalty1000{}l\penalty1000{}e\penalty1000{}/\penalty1000{}R
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Rejects/R
+R\penalty1000{}e\penalty1000{}j\penalty1000{}e\penalty1000{}c\penalty1000{}t\penalty1000{}s\penalty1000{}/\penalty1000{}R
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Unconditional {[}CI{]}
+U\penalty1000{}n\penalty1000{}c\penalty1000{}o\penalty1000{}n\penalty1000{}d\penalty1000{}i\penalty1000{}t\penalty1000{}i\penalty1000{}o\penalty1000{}n\penalty1000{}a\penalty1000{}l
+{[}CI{]}
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -1672,17 +1778,18 @@ contrast}\label{large-replacement-contrast}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1666}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Shape
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \(n\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Method
+M\penalty1000{}e\penalty1000{}t\penalty1000{}h\penalty1000{}o\penalty1000{}d
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Available/R
+A\penalty1000{}v\penalty1000{}a\penalty1000{}i\penalty1000{}l\penalty1000{}a\penalty1000{}b\penalty1000{}l\penalty1000{}e\penalty1000{}/\penalty1000{}R
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Rejects/R
+R\penalty1000{}e\penalty1000{}j\penalty1000{}e\penalty1000{}c\penalty1000{}t\penalty1000{}s\penalty1000{}/\penalty1000{}R
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Unconditional {[}CI{]}
+U\penalty1000{}n\penalty1000{}c\penalty1000{}o\penalty1000{}n\penalty1000{}d\penalty1000{}i\penalty1000{}t\penalty1000{}i\penalty1000{}o\penalty1000{}n\penalty1000{}a\penalty1000{}l
+{[}CI{]}
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -1754,7 +1861,15 @@ Unconditional {[}CI{]}
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Prospective whole-field rejection rates at alpha 0.05, with holm adjustment over 4 declared estimators. Each cell uses 64 outer repetitions and group sizes 4, 8, 16. Solid curves count all attempts; dotted curves condition on availability, with gaps where no comparison is available. Shading shows pointwise Wilson intervals at confidence level 0.95. Horizontal references show the configured target 0.8 and alpha. Unavailable decisions remain unrejected in unconditional rates.}]{../figures/rejection-rates.png}
+\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Prospective
+whole-field rejection rates at alpha 0.05, with holm adjustment over 4
+declared estimators. Each cell uses 64 outer repetitions and group sizes
+4, 8, 16. Solid curves count all attempts; dotted curves condition on
+availability, with gaps where no comparison is available. Shading shows
+pointwise Wilson intervals at confidence level 0.95. Horizontal
+references show the configured target 0.8 and alpha. Unavailable
+decisions remain unrejected in unconditional
+rates.}]{../figures/rejection-rates.png}
 \caption{Prospective whole-field rejection rates at alpha 0.05, with
 holm adjustment over 4 declared estimators. Each cell uses 64 outer
 repetitions and group sizes 4, 8, 16. Solid curves count all attempts;
@@ -1779,17 +1894,20 @@ rates.}\label{fig:power-rejection}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1666}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Shape
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \(n\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Method
+M\penalty1000{}e\penalty1000{}t\penalty1000{}h\penalty1000{}o\penalty1000{}d
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Availability {[}CI{]}
+A\penalty1000{}v\penalty1000{}a\penalty1000{}i\penalty1000{}l\penalty1000{}a\penalty1000{}b\penalty1000{}i\penalty1000{}l\penalty1000{}i\penalty1000{}t\penalty1000{}y
+{[}CI{]}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Conditional {[}CI{]}
+C\penalty1000{}o\penalty1000{}n\penalty1000{}d\penalty1000{}i\penalty1000{}t\penalty1000{}i\penalty1000{}o\penalty1000{}n\penalty1000{}a\penalty1000{}l
+{[}CI{]}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Missing bounds
+M\penalty1000{}i\penalty1000{}s\penalty1000{}s\penalty1000{}i\penalty1000{}n\penalty1000{}g
+b\penalty1000{}o\penalty1000{}u\penalty1000{}n\penalty1000{}d\penalty1000{}s
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -1883,17 +2001,20 @@ contrast}\label{moderate-replacement-contrast-1}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1666}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Shape
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \(n\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Method
+M\penalty1000{}e\penalty1000{}t\penalty1000{}h\penalty1000{}o\penalty1000{}d
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Availability {[}CI{]}
+A\penalty1000{}v\penalty1000{}a\penalty1000{}i\penalty1000{}l\penalty1000{}a\penalty1000{}b\penalty1000{}i\penalty1000{}l\penalty1000{}i\penalty1000{}t\penalty1000{}y
+{[}CI{]}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Conditional {[}CI{]}
+C\penalty1000{}o\penalty1000{}n\penalty1000{}d\penalty1000{}i\penalty1000{}t\penalty1000{}i\penalty1000{}o\penalty1000{}n\penalty1000{}a\penalty1000{}l
+{[}CI{]}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Missing bounds
+M\penalty1000{}i\penalty1000{}s\penalty1000{}s\penalty1000{}i\penalty1000{}n\penalty1000{}g
+b\penalty1000{}o\penalty1000{}u\penalty1000{}n\penalty1000{}d\penalty1000{}s
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -1987,17 +2108,20 @@ contrast}\label{large-replacement-contrast-1}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1666}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Shape
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \(n\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Method
+M\penalty1000{}e\penalty1000{}t\penalty1000{}h\penalty1000{}o\penalty1000{}d
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Availability {[}CI{]}
+A\penalty1000{}v\penalty1000{}a\penalty1000{}i\penalty1000{}l\penalty1000{}a\penalty1000{}b\penalty1000{}i\penalty1000{}l\penalty1000{}i\penalty1000{}t\penalty1000{}y
+{[}CI{]}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Conditional {[}CI{]}
+C\penalty1000{}o\penalty1000{}n\penalty1000{}d\penalty1000{}i\penalty1000{}t\penalty1000{}i\penalty1000{}o\penalty1000{}n\penalty1000{}a\penalty1000{}l
+{[}CI{]}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Missing bounds
+M\penalty1000{}i\penalty1000{}s\penalty1000{}s\penalty1000{}i\penalty1000{}n\penalty1000{}g
+b\penalty1000{}o\penalty1000{}u\penalty1000{}n\penalty1000{}d\penalty1000{}s
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -2082,7 +2206,13 @@ Missing bounds
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Availability and unconditional null calibration for Identical distributions (p=0.25 in both groups). Raw rejection is compared with holm adjustment over 4 declared estimators at alpha 0.05. Whole fields are the independent units; 64 repetitions estimate each cell. Intervals are pointwise at confidence level 0.95.}]{../figures/availability-calibration.png}
+\includegraphics[width=1\linewidth,height=0.9\textheight,keepaspectratio,alt={Availability
+and unconditional null calibration for Identical distributions (p=0.25
+in both groups). Raw rejection is compared with holm adjustment over 4
+declared estimators at alpha 0.05. Whole fields are the independent
+units; 64 repetitions estimate each cell. Intervals are pointwise at
+confidence level
+0.95.}]{../figures/availability-calibration.png}
 \caption{Availability and unconditional null calibration for Identical
 distributions (p=0.25 in both groups). Raw rejection is compared with
 holm adjustment over 4 declared estimators at alpha 0.05. Whole fields
@@ -2103,7 +2233,7 @@ proportion are different quantities.
 
 \subsubsection{Identical distributions}\label{identical-distributions-2}
 
-\begingroup\small\setlength{\tabcolsep}{8pt}
+\textbackslash begingroup\small\setlength{\tabcolsep}{8pt}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -2116,19 +2246,19 @@ proportion are different quantities.
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1048}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Shape
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 \(n\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Method
+M\penalty1000{}e\penalty1000{}t\penalty1000{}h\penalty1000{}o\penalty1000{}d
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Mean \(\Delta\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 SD
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Raw
+R\penalty1000{}a\penalty1000{}w
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Adj.
+A\penalty1000{}d\penalty1000{}j\penalty1000{}.
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -2182,12 +2312,12 @@ Adj.
 \end{longtable}
 }
 
-\endgroup
+\textbackslash endgroup
 
 \subsubsection{Moderate replacement
 contrast}\label{moderate-replacement-contrast-2}
 
-\begingroup\small\setlength{\tabcolsep}{8pt}
+\textbackslash begingroup\small\setlength{\tabcolsep}{8pt}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -2200,19 +2330,19 @@ contrast}\label{moderate-replacement-contrast-2}
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1048}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Shape
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 \(n\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Method
+M\penalty1000{}e\penalty1000{}t\penalty1000{}h\penalty1000{}o\penalty1000{}d
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Mean \(\Delta\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 SD
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Raw
+R\penalty1000{}a\penalty1000{}w
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Adj.
+A\penalty1000{}d\penalty1000{}j\penalty1000{}.
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -2267,12 +2397,12 @@ Adj.
 \end{longtable}
 }
 
-\endgroup
+\textbackslash endgroup
 
 \subsubsection{Large replacement
 contrast}\label{large-replacement-contrast-2}
 
-\begingroup\small\setlength{\tabcolsep}{8pt}
+\textbackslash begingroup\small\setlength{\tabcolsep}{8pt}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -2285,19 +2415,19 @@ contrast}\label{large-replacement-contrast-2}
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1048}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Shape
+S\penalty1000{}h\penalty1000{}a\penalty1000{}p\penalty1000{}e
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 \(n\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Method
+M\penalty1000{}e\penalty1000{}t\penalty1000{}h\penalty1000{}o\penalty1000{}d
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Mean \(\Delta\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 SD
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Raw
+R\penalty1000{}a\penalty1000{}w
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Adj.
+A\penalty1000{}d\penalty1000{}j\penalty1000{}.
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -2351,7 +2481,7 @@ Adj.
 \end{longtable}
 }
 
-\endgroup
+\textbackslash endgroup
 
 The public percentile-bootstrap interface resamples whole observations
 within independent groups, or paired observations jointly, and returns
@@ -2396,7 +2526,7 @@ review.
 
 Receipt identities (SHA-256):
 
-\begingroup\small
+\textbackslash begingroup\small
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2406,7 +2536,7 @@ Receipt identities (SHA-256):
 \end{Highlighting}
 \end{Shaded}
 
-\endgroup
+\textbackslash endgroup
 
 \subsection{Source-bound manuscript
 generation}\label{source-bound-manuscript-generation}
@@ -2416,7 +2546,7 @@ figure paths are sourced from the validated publication profile, project
 manifest and generated reports. Template variables must all resolve
 before rendering. The shared implementation is
 \href{https://github.com/docxology/template}{docxology/template}, pinned
-at \breaktt{d39f2478da2512b42ad961e98a5f3b854723f92e}, using the
+at \breaktt{dcd575061f72389f4b8adebd3aa440ef375dc951}, using the
 canonical \breaktt{projects/templates/template\_code\_project/manuscript}
 conventions. Actual installed Python and Lua source files are
 authenticated against their installer RECORD hashes. Pandoc,
@@ -2432,17 +2562,17 @@ directory. Staging does not recompute or alter those figures.
 
 \subsection{Provenance bindings}\label{provenance-bindings}
 
-\begingroup\small
+\textbackslash begingroup\small
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \NormalTok{Results CSV SHA{-}256: a4104429035874774f07cb2ec816a1cd656504435f245754d730e3bc06526727}
 \NormalTok{Study CSV SHA{-}256: 493fd105d2410a1ac66c3bcf75e2a0313dc69e7b6ccd58625508454cc3ae57ce}
-\NormalTok{Study report SHA{-}256: e77af9a7e5a55ddca73d9f779e55cf5e715d60e77b0fadd7c93f91f409f425be}
+\NormalTok{Study report SHA{-}256: 8e97a3d52e0caae780937f12ed95bc926d0c5a0ce9e024c3a26b62685efb6d06}
 \end{Highlighting}
 \end{Shaded}
 
-\endgroup
+\textbackslash endgroup
 
 The manifest binds actual input, configuration, code and output bytes.
 Stored file, canonical array, configuration, result and table identities

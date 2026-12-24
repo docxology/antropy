@@ -2,17 +2,17 @@
 
 ## Native environment and public reader
 
-The native manuscript and full development checks require an installation of
-Template from the VCS URL and exact commit pinned in [the lock](../uv.lock).
-The [hosted frozen sync](https://github.com/docxology/template/actions/runs/47323583663)
-reached a submodule checkout that required authentication and stopped. For full
-regeneration, use an already-provisioned environment with the pinned VCS
-installation and the toolchain in
-[the native workflow](../.github/workflows/verify.yml).
+The native manuscript and full development checks require the pinned
+`research-project-template[rendering]` VCS dependency installed from the exact
+public commit recorded in [the lock](../uv.lock). `uv sync --frozen` fetches that
+revision without authentication. Full regeneration also requires the system
+toolchain listed in [the native workflow](../.github/workflows/verify.yml).
 
-A public Template wheel carries archive installation provenance. The native
-validator requires the recorded VCS URL and commit and checks the installed
-Python and Lua files against the package RECORD.
+The native validator requires the recorded VCS URL and commit and checks the
+installed Python and Lua files against the package RECORD; a wheel installation
+alone does not satisfy that provenance contract. The hosted `verify` workflow
+runs these checks in `contracts`; its `minimum-python` job runs lint, strict type
+checking and every non-native test module on the declared CPython 3.14 minimum.
 
 Read the [retained manuscript](../antropy-methods.pdf) and its
 [provenance manifest](../output/provenance/manifest.json). The

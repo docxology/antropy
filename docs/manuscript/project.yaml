@@ -7,7 +7,7 @@ affiliations:
   Daniel Ari Friedman: Active Inference Institute
 orcids: {}
 template_repository: https://github.com/docxology/template
-template_revision: d39f2478da2512b42ad961e98a5f3b854723f92e
+template_revision: dcd575061f72389f4b8adebd3aa440ef375dc951
 template_exemplar: projects/templates/template_code_project/manuscript
 study_required: true
 complexity_required: true

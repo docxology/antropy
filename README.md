@@ -137,7 +137,7 @@ pointwise uncertainty and dependence across sample-size prefixes.
 
 ## Reproduce the research artifacts
 
-Use these commands in a development checkout with the authenticated Template VCS
+Use these commands in a development checkout with the pinned Template VCS
 installation and system tools described in the
 [native environment guide](docs/reproducibility.md#native-environment-and-public-reader). Public readers can inspect
 the [checked-in manuscript](antropy-methods.pdf) and use the

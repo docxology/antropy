@@ -19,7 +19,7 @@
 \contentsline {subsection}{\numberline {6.1}Baseline outcomes}{13}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}Replicated native HDSE}{13}{subsection.6.2}%
 \contentsline {subsection}{\numberline {6.3}Structured controls and alternative representations}{14}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Related entropy and statistical complexity}{19}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.4}Related entropy and statistical complexity}{15}{subsection.6.4}%
 \contentsline {section}{\numberline {7}Inference and prospective operating characteristics}{22}{section.7}%
 \contentsline {subsection}{\numberline {7.1}Scientific unit and declared design}{22}{subsection.7.1}%
 \contentsline {subsubsection}{\numberline {7.1.1}Native HDSE (r=2.5)}{23}{subsubsection.7.1.1}%
@@ -30,17 +30,17 @@
 \contentsline {subsection}{\numberline {7.3}Availability, rejection rates and uncertainty}{25}{subsection.7.3}%
 \contentsline {subsubsection}{\numberline {7.3.1}Identical distributions}{25}{subsubsection.7.3.1}%
 \contentsline {subsubsection}{\numberline {7.3.2}Moderate replacement contrast}{27}{subsubsection.7.3.2}%
-\contentsline {subsubsection}{\numberline {7.3.3}Large replacement contrast}{29}{subsubsection.7.3.3}%
-\contentsline {subsubsection}{\numberline {7.3.4}Identical distributions}{33}{subsubsection.7.3.4}%
-\contentsline {subsubsection}{\numberline {7.3.5}Moderate replacement contrast}{34}{subsubsection.7.3.5}%
-\contentsline {subsubsection}{\numberline {7.3.6}Large replacement contrast}{37}{subsubsection.7.3.6}%
-\contentsline {subsection}{\numberline {7.4}Effect summaries and bootstrap interface}{40}{subsection.7.4}%
-\contentsline {subsubsection}{\numberline {7.4.1}Identical distributions}{40}{subsubsection.7.4.1}%
-\contentsline {subsubsection}{\numberline {7.4.2}Moderate replacement contrast}{41}{subsubsection.7.4.2}%
-\contentsline {subsubsection}{\numberline {7.4.3}Large replacement contrast}{42}{subsubsection.7.4.3}%
-\contentsline {section}{\numberline {8}Reproducibility and software architecture}{44}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Numerical and file boundaries}{44}{subsection.8.1}%
+\contentsline {subsubsection}{\numberline {7.3.3}Large replacement contrast}{28}{subsubsection.7.3.3}%
+\contentsline {subsubsection}{\numberline {7.3.4}Identical distributions}{32}{subsubsection.7.3.4}%
+\contentsline {subsubsection}{\numberline {7.3.5}Moderate replacement contrast}{33}{subsubsection.7.3.5}%
+\contentsline {subsubsection}{\numberline {7.3.6}Large replacement contrast}{35}{subsubsection.7.3.6}%
+\contentsline {subsection}{\numberline {7.4}Effect summaries and bootstrap interface}{39}{subsection.7.4}%
+\contentsline {subsubsection}{\numberline {7.4.1}Identical distributions}{39}{subsubsection.7.4.1}%
+\contentsline {subsubsection}{\numberline {7.4.2}Moderate replacement contrast}{40}{subsubsection.7.4.2}%
+\contentsline {subsubsection}{\numberline {7.4.3}Large replacement contrast}{41}{subsubsection.7.4.3}%
+\contentsline {section}{\numberline {8}Reproducibility and software architecture}{43}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Numerical and file boundaries}{43}{subsection.8.1}%
 \contentsline {subsection}{\numberline {8.2}Source-bound manuscript generation}{44}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}Provenance bindings}{45}{subsection.8.3}%
-\contentsline {section}{\numberline {9}Discussion and conclusions}{45}{section.9}%
-\contentsline {section}{References}{46}{section*.24}%
+\contentsline {subsection}{\numberline {8.3}Provenance bindings}{44}{subsection.8.3}%
+\contentsline {section}{\numberline {9}Discussion and conclusions}{44}{section.9}%
+\contentsline {section}{References}{45}{section*.24}%

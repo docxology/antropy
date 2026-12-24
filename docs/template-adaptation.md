@@ -19,7 +19,7 @@ been replaced by the actual canonical template infrastructure.
 
 The native manuscript depends on `research-project-template[rendering]`
 from [docxology/template](https://github.com/docxology/template),
-pinned at `d39f2478da2512b42ad961e98a5f3b854723f92e`. The exemplar is
+pinned at `dcd575061f72389f4b8adebd3aa440ef375dc951`. The exemplar is
 `projects/templates/template_code_project/manuscript`. The adapter invokes its
 real strict variable substitution and ordered Pandoc/LaTeX rendering APIs; it does
 not vendor a replacement renderer. Package VCS metadata and installed RECORD

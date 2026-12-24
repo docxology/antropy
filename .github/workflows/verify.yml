@@ -68,7 +68,7 @@ jobs:
           if-no-files-found: error
   minimum-python:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -76,28 +76,44 @@ jobs:
           version: '0.13.5'
           enable-cache: true
       - run: uv python install 3.14
-      - run: uv sync --frozen --no-dev --python 3.14
+      - run: uv sync --frozen --python 3.14
       - name: Assert declared CPython 3.14 minimum
-        run: uv run --frozen --no-dev --python 3.14 python -c 'import sys; assert sys.version_info[:2] == (3, 14), sys.version'
-      - name: Numerical and CLI tests on CPython 3.14
+        run: uv run --frozen --python 3.14 python -c 'import sys; assert sys.version_info[:2] == (3, 14), sys.version'
+      - name: Assert the locked pytest runner is active
+        run: |
+          uv run --frozen --python 3.14 python - <<'PY'
+          from importlib.metadata import version
+          from pathlib import Path
+          import tomllib
+
+          lock = tomllib.loads(Path("uv.lock").read_text())
+          pinned = next(package["version"] for package in lock["package"] if package["name"] == "pytest")
+          assert version("pytest") == pinned, (version("pytest"), pinned)
+          PY
+      - name: Install pandoc for table-markdown tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y pandoc
+          pandoc --version
+      - run: uv run --frozen --python 3.14 ruff check .
+      - run: uv run --frozen --python 3.14 ruff format --check .
+      - run: uv run --frozen --python 3.14 basedpyright
+      - name: Type check research boundaries and examples
+        run: uv run --frozen --python 3.14 basedpyright scripts/validate_artifacts.py scripts/validate_publication.py scripts/build_manuscript.py scripts/render_manuscript.py scripts/manuscript_*.py scripts/template_provenance.py scripts/study_models.py scripts/study_fields.py scripts/study_analysis.py scripts/run_study.py scripts/validate_study.py scripts/result_replay.py scripts/benchmark_models.py scripts/benchmark_complexity.py scripts/validate_benchmarks.py scripts/check_installed_wheel.py scripts/power_models.py scripts/power_plan.py scripts/power_fields.py scripts/power_analysis.py scripts/power_summary.py scripts/power_preflight.py scripts/power_storage.py scripts/power_serialization.py scripts/validate_power.py scripts/power_validation_*.py scripts/example_*.py examples
+      # The native-rendering modules require Pandoc, Pandoc-crossref and XeLaTeX;
+      # the contracts job exercises them on the checkout interpreter with the
+      # complete toolchain. Every other module runs on the declared minimum.
+      - name: Non-native test suite on CPython 3.14
         run: >-
-          uv run --frozen --no-dev --python 3.14 --with pytest pytest
-          tests/test_hdse.py
-          tests/test_information.py
-          tests/test_complexity.py
-          tests/test_cli.py
-          tests/test_cli_inference.py
-          tests/test_inference.py
-          tests/test_inference_intervals.py
-          tests/test_inference_validation.py
-          tests/test_orchestration.py
-          tests/test_spectral.py
-          tests/test_ordinal.py
-          tests/test_multiscale.py
-          tests/test_symbolization.py
-          tests/test_statistical.py
+          uv run --frozen --python 3.14 pytest
+          --ignore=tests/test_artifact_roundoff.py
+          --ignore=tests/test_artifacts.py
+          --ignore=tests/test_manuscript.py
+          --ignore=tests/test_manuscript_power.py
+          --ignore=tests/test_manuscript_verification.py
+          --ignore=tests/test_publication.py
           -q
       - name: CLI smoke check on CPython 3.14
         run: |
-          uv run --frozen --no-dev --python 3.14 antropy-hd version
-          uv run --frozen --no-dev --python 3.14 antropy-hd methods
+          uv run --frozen --python 3.14 antropy-hd version
+          uv run --frozen --python 3.14 antropy-hd methods
