@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Verify the declared CPython 3.14 minimum with a lightweight numerical and CLI
+  CI job while the full verification job continues on the checkout's CPython 3.15
+  interpreter.
+- Remove resolved backlog entries from `TODO.md`; the CLI provenance snapshot fix
+  landed in `e9f158d` (issue #21).
 - Regenerate experiment, study, benchmark, power and manuscript artifacts in CI
   before validating their source-bound manifest. Retain validation before and
   after the test suites; dependency-lock changes cannot authenticate stale outputs.
