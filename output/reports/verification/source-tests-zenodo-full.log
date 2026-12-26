@@ -1,9 +1,9 @@
-{"scenario": "source", "surface": "CLI", "invocation": "uv run pytest --cov=src/antropy_hd --cov-branch --cov-report=term-missing --cov-report=json:work/zenodo-20261011/qa/source-coverage.json --cov-fail-under=90 --junitxml=work/zenodo-20261011/qa/source-junit.xml --basetemp=work/zenodo-20261011/qa/source-fixtures -o cache_dir=work/zenodo-20261011/qa/source-pytest-cache -v", "cwd": "/Volumes/GitVault/Username/docxology/Public/antropy", "COVERAGE_FILE": "/Volumes/GitVault/Username/docxology/Public/antropy/work/zenodo-20261011/qa/source.coverage", "HYPOTHESIS_STORAGE_DIRECTORY": "/Volumes/GitVault/Username/docxology/Public/antropy/work/zenodo-20261011/qa/source-hypothesis", "started": "2026-10-11T22:53:09.765959+00:00"}
+{"scenario": "source", "surface": "CLI", "invocation": "uv run pytest --cov=src/antropy_hd --cov-branch --cov-report=term-missing --cov-report=json:work/zenodo-20261011/qa/source-coverage.json --cov-fail-under=90 --junitxml=work/zenodo-20261011/qa/source-junit.xml --basetemp=work/zenodo-20261011/qa/source-fixtures -o cache_dir=work/zenodo-20261011/qa/source-pytest-cache -v", "cwd": ".", "COVERAGE_FILE": "work/zenodo-20261011/qa/source.coverage", "HYPOTHESIS_STORAGE_DIRECTORY": "work/zenodo-20261011/qa/source-hypothesis", "started": "2026-10-11T22:53:09.765959+00:00"}
 ============================= test session starts ==============================
-platform darwin -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- /Volumes/GitVault/Username/docxology/Public/antropy/.venv/bin/python3
+platform darwin -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- .venv/bin/python3
 cachedir: work/zenodo-20261011/qa/source-pytest-cache
 hypothesis profile 'default'
-rootdir: /Volumes/GitVault/Username/docxology/Public/antropy
+rootdir: .
 configfile: pyproject.toml
 testpaths: tests
 plugins: hypothesis-6.168.5, cov-7.1.0
@@ -914,7 +914,7 @@ tests/test_template_variants.py::test_result_numeric_adapter[finite-0.0] PASSED 
 tests/test_template_variants.py::test_result_numeric_adapter[undefined-None] PASSED [ 99%]
 tests/test_template_variants.py::test_result_numeric_adapter[infinite-None] PASSED [100%]
 
-- generated xml file: /Volumes/GitVault/Username/docxology/Public/antropy/work/zenodo-20261011/qa/source-junit.xml -
+- generated xml file: work/zenodo-20261011/qa/source-junit.xml -
 ================================ tests coverage ================================
 _______________ coverage: platform darwin, python 3.14.7-final-0 _______________
 
@@ -950,4 +950,4 @@ Coverage JSON written to file work/zenodo-20261011/qa/source-coverage.json
 Required test coverage of 90% reached. Total coverage: 94.51%
 ======================= 904 passed in 125.13s (0:02:05) ========================
 
-TERMINAL_EXIT_RECEIPT {"scenario": "source", "surface": "CLI", "invocation": "uv run pytest --cov=src/antropy_hd --cov-branch --cov-report=term-missing --cov-report=json:work/zenodo-20261011/qa/source-coverage.json --cov-fail-under=90 --junitxml=work/zenodo-20261011/qa/source-junit.xml --basetemp=work/zenodo-20261011/qa/source-fixtures -o cache_dir=work/zenodo-20261011/qa/source-pytest-cache -v", "cwd": "/Volumes/GitVault/Username/docxology/Public/antropy", "COVERAGE_FILE": "/Volumes/GitVault/Username/docxology/Public/antropy/work/zenodo-20261011/qa/source.coverage", "HYPOTHESIS_STORAGE_DIRECTORY": "/Volumes/GitVault/Username/docxology/Public/antropy/work/zenodo-20261011/qa/source-hypothesis", "started": "2026-10-11T22:53:09.765959+00:00", "exit_code": 0, "finished": "2026-10-11T22:55:15.445444+00:00"}
+TERMINAL_EXIT_RECEIPT {"scenario": "source", "surface": "CLI", "invocation": "uv run pytest --cov=src/antropy_hd --cov-branch --cov-report=term-missing --cov-report=json:work/zenodo-20261011/qa/source-coverage.json --cov-fail-under=90 --junitxml=work/zenodo-20261011/qa/source-junit.xml --basetemp=work/zenodo-20261011/qa/source-fixtures -o cache_dir=work/zenodo-20261011/qa/source-pytest-cache -v", "cwd": ".", "COVERAGE_FILE": "work/zenodo-20261011/qa/source.coverage", "HYPOTHESIS_STORAGE_DIRECTORY": "work/zenodo-20261011/qa/source-hypothesis", "started": "2026-10-11T22:53:09.765959+00:00", "exit_code": 0, "finished": "2026-10-11T22:55:15.445444+00:00"}

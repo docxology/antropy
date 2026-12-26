@@ -1,6 +1,6 @@
 ============================= test session starts ==============================
 platform darwin -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Volumes/GitVault/Username/docxology/Public/antropy
+rootdir: .
 configfile: pyproject.toml
 plugins: hypothesis-6.168.5, cov-7.1.0
 collected 186 items

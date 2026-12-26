@@ -1,6 +1,6 @@
 ============================= test session starts ==============================
 platform darwin -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Volumes/GitVault/Username/docxology/Public/antropy
+rootdir: .
 configfile: pyproject.toml
 plugins: hypothesis-6.168.5, cov-7.1.0
 collected 196 items
@@ -70,7 +70,7 @@ Processing bibliography with bibtex...
 Successfully combined 10 sections
    Output: antropy_combined.pdf
    Size: 791.8 KB (0.77 MB)
-   Location: /Volumes/GitVault/Username/docxology/Public/antropy/work/infrastructure-gate-improved-r3/test_full_profile_renders_auth0/project/work/manuscript-build/pdf
+   Location: work/infrastructure-gate-improved-r3/test_full_profile_renders_auth0/project/work/manuscript-build/pdf
    Duration: 10.51 seconds
 ------------------------------ Captured log call -------------------------------
 INFO     infrastructure.rendering.pdf_renderer:pdf_renderer.py:212 
@@ -117,7 +117,7 @@ INFO     infrastructure.rendering._pdf_latex_bibliography:_pdf_latex_bibliograph
 Successfully combined 10 sections
 INFO     infrastructure.rendering._pdf_latex_bibliography:_pdf_latex_bibliography.py:71    Output: antropy_combined.pdf
 INFO     infrastructure.rendering._pdf_latex_bibliography:_pdf_latex_bibliography.py:72    Size: 791.8 KB (0.77 MB)
-INFO     infrastructure.rendering._pdf_latex_bibliography:_pdf_latex_bibliography.py:73    Location: /Volumes/GitVault/Username/docxology/Public/antropy/work/infrastructure-gate-improved-r3/test_full_profile_renders_auth0/project/work/manuscript-build/pdf
+INFO     infrastructure.rendering._pdf_latex_bibliography:_pdf_latex_bibliography.py:73    Location: work/infrastructure-gate-improved-r3/test_full_profile_renders_auth0/project/work/manuscript-build/pdf
 INFO     infrastructure.rendering._pdf_latex_bibliography:_pdf_latex_bibliography.py:76    Duration: 10.51 seconds
 ================================ tests coverage ================================
 _______________ coverage: platform darwin, python 3.14.7-final-0 _______________
