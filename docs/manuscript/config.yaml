@@ -43,3 +43,5 @@ front_matter:
     - 08_reproducibility.md
     - 09_conclusion.md
     - 99_references.md
+files:
+  - repository_overview.md

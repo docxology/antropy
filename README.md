@@ -246,3 +246,7 @@ The publication pipeline now consumes [docxology/template](https://github.com/do
 directly while preserving the standalone numerical package. Attribution and
 exact revision records are in [the adaptation record](docs/template-adaptation.md).
 The supplied published paper PDF is not redistributed. License: MIT.
+
+## Citation
+
+Citation metadata is in [`CITATION.cff`](CITATION.cff); release history is in [`CHANGELOG.md`](CHANGELOG.md).
