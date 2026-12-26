@@ -29,3 +29,7 @@ uv run pytest --cov=src/antropy_hd --cov-branch
 All checks exit 0 and artifact validation passes against the regenerated
 source-bound manifest; `check_compliance.py --root .` reports all required
 checks passed.
+
+The `docs-and-release` CI job runs `scripts/check_standards.py`
+(version consistency, standard docs, manuscript contract) and
+`scripts/build_api_docs.py --check` (generated API index freshness).

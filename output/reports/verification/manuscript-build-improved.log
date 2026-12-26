@@ -39,6 +39,6 @@ Processing bibliography with bibtex...
 Successfully combined 10 sections
    Output: antropy_combined.pdf
    Size: 1184.4 KB (1.16 MB)
-   Location: /Volumes/GitVault/Username/docxology/Public/antropy/work/manuscript-build/pdf
+   Location: work/manuscript-build/pdf
    Duration: 11.39 seconds
-Built /Volumes/GitVault/Username/docxology/Public/antropy/output/pdf/antropy-methods.pdf; manifest binds required artifacts and source inputs
+Built output/pdf/antropy-methods.pdf; manifest binds required artifacts and source inputs

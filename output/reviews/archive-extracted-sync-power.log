@@ -1,7 +1,7 @@
 WARN Failed to acquire project environment lock: Could not create temporary file
 Using CPython 3.14.7
 Creating virtual environment at: .venv
-   Building antropy-hd @ file:///Volumes/GitVault/Username/docxology/Public/antropy/work/archive-power/antropy_hd-0.3.0
+   Building antropy-hd @ file://work/archive-power/antropy_hd-0.3.0
    Updating https://github.com/docxology/template.git (d39f2478da2512b42ad961e98a5f3b854723f92e)
 Downloading pygments (1.2MiB)
 Downloading pypdfium2 (3.4MiB)
@@ -17,7 +17,7 @@ Downloading cryptography (3.7MiB)
 Downloading basedpyright (13.1MiB)
 Downloading nodejs-wheel-binaries (53.5MiB)
  Downloaded pygments
-      Built antropy-hd @ file:///Volumes/GitVault/Username/docxology/Public/antropy/work/archive-power/antropy_hd-0.3.0
+      Built antropy-hd @ file://work/archive-power/antropy_hd-0.3.0
  Downloaded reportlab
  Downloaded pydantic-core
  Downloaded fonttools
@@ -37,7 +37,7 @@ Prepared 48 packages in 2m 18s
 Installed 48 packages in 184ms
  + annotated-doc==0.0.5
  + annotated-types==0.8.0
- + antropy-hd==0.3.0 (from file:///Volumes/GitVault/Username/docxology/Public/antropy/work/archive-power/antropy_hd-0.3.0)
+ + antropy-hd==0.3.0 (from file://work/archive-power/antropy_hd-0.3.0)
  + basedpyright==1.40.2
  + build==1.6.1
  + cffi==2.1.1

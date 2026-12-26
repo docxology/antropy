@@ -17,3 +17,7 @@ release PDF to its inputs.
 Use the [native acceptance guide](../reproducibility.md) to regenerate the
 artifacts or [replay the public snapshot](../template-adaptation.md#replay-the-pdf-from-the-checked-in-results)
 to verify the canonical source against the checked-in results and figures.
+
+## Configuration ownership
+
+`docs/manuscript/config.yaml` is the canonical hand-maintained configuration (including the standard `files:` list). `output/manuscript/config.yaml` is generated from the manuscript profile during rendering and is authenticated against the renderer config by `scripts/validate_publication.py`; do not edit it by hand.

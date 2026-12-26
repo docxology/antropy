@@ -106,7 +106,7 @@ Every row below is an actual visual inspection, not an inference from the log. R
 
 ### artifactRefs
 
-Paths are repository-relative; ABS_ROOT in invocations resolves to `/Volumes/GitVault/Username/docxology/Public/antropy`.
+Paths are repository-relative; ABS_ROOT in invocations resolves to `.`.
 
 | id | kind | description | path |
 |---|---|---|---|
