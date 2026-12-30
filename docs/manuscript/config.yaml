@@ -1,8 +1,8 @@
 paper:
   title: 'antropy: native multidimensional entropy and configurable complexity analysis'
   subtitle: Methods, replicated synthetic studies, and resource-aware reproducibility
-  version: 0.3.1
-  date: '2026-10-11'
+  version: 2026.12.29
+  date: '2026-12-29'
 authors:
 - name: Daniel Ari Friedman
   email: daniel@activeinference.institute
@@ -26,7 +26,7 @@ rendering:
 render:
   formats:
     pdf: true
-    html: false
+    html: true
     slides: false
     docx: false
     epub: false

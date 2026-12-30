@@ -42,9 +42,18 @@ template checkouts were inspected read-only and their unrelated work preserved.
 The native builder retains its installed Template dependency and release
 provenance contract. The standalone replay uses
 [Template at commit `87704feae0a4490ef7dad9c931d268e8c30273c2`](https://github.com/docxology/template/tree/87704feae0a4490ef7dad9c931d268e8c30273c2)
-to verify the canonical source and configured PDF using the committed
-synthetic experiment values and exact figure files. It excludes archived TeX outputs from the source discovery pass. Run the replay in a
+to render PDF and HTML using the committed synthetic experiment values
+and exact figure files. The replay reads the software version label
+from the current package metadata and stages byte-identical figures under
+the shared image directory for both renderers. The archived native manifest, variable file and
+published PDF keep their original identities. The replay excludes archived
+TeX outputs from the source discovery pass. Run the replay in a
 disposable checkout because it writes generated copies under `output/`.
+
+The native paper contains the eleven numbered sections in the project
+profile. The standalone reader also includes the [repository overview](manuscript/repository_overview.md).
+The pinned renderer tracks this summary as a separate source file and
+checks its presence when verifying the rendered manuscript.
 
 Use an already-provisioned environment in the pinned Template checkout with
 compatible Pandoc, pandoc-crossref, XeLaTeX and BibTeX on `PATH`. The
@@ -56,6 +65,7 @@ antropy installation. Place a clean antropy checkout at
 uv run --no-sync python - <<'PY'
 import json
 import re
+import tomllib
 from pathlib import Path
 from shutil import copyfile
 
@@ -73,6 +83,28 @@ sections = config["front_matter"]["files"]
 if sections != profile["sections"]:
     raise SystemExit("Mismatch between native and replay section order")
 variables = json.loads((project / "output/data/manuscript_variables.json").read_text())
+package = tomllib.loads((project / "pyproject.toml").read_text())["project"]
+if package["version"] != config["paper"]["version"] or profile["date"] != config["paper"]["date"]:
+    raise SystemExit("Mismatch between package and manuscript metadata")
+variables["PACKAGE_VERSION"] = package["version"]
+output = project / "output"
+figures = output / "figures"
+image = re.compile(r"!\[([^\]\n]+)\]\(([^)\s]+)\)\s*\{#(fig:[\w.:-]+)")
+registry = {}
+for key, value in variables.items():
+    for caption, target, label in image.findall(value):
+        reference = (source / target).resolve(strict=True)
+        reference.relative_to(output)
+        destination = figures / reference.name
+        if not destination.exists():
+            copyfile(reference, destination)
+        if destination.read_bytes() != reference.read_bytes():
+            raise SystemExit(f"Conflicting figure basename: {reference.name}")
+        variables[key] = variables[key].replace(
+            f"]({target})", f"](../../output/figures/{destination.name})"
+        )
+        registry[label] = {"filename": destination.name, "alt_text": caption}
+
 for name in sections:
     _, missing = substitute_manuscript_text((source / name).read_text(), variables)
     if missing:
@@ -81,22 +113,6 @@ resolved = write_resolved_manuscript_tree(project, variables)
 # The archived native .tex is a compiler receipt. The source for this run is Markdown.
 for path in resolved.glob("*.tex"):
     path.unlink()
-
-figures = project / "output/figures"
-output = project / "output"
-image = re.compile(r"!\[([^\]\n]+)\]\(([^)\s]+)\)\s*\{#(fig:[\w.:-]+)")
-registry = {}
-for name in sections:
-    section = resolved / name
-    for caption, target, label in image.findall(section.read_text()):
-        reference = (section.parent / target).resolve(strict=True)
-        reference.relative_to(output)
-        destination = figures / reference.name
-        if destination.exists() and destination.read_bytes() != reference.read_bytes():
-            raise SystemExit(f"Conflicting figure basename: {reference.name}")
-        if not destination.exists():
-            copyfile(reference, destination)
-        registry[label] = {"filename": destination.name, "alt_text": caption}
 (figures / "figure_registry.json").write_text(
     json.dumps(registry, indent=2, sort_keys=True) + "\n"
 )
@@ -105,7 +121,10 @@ uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/an
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/antropy
 ```
 
-Inspect `projects/working/antropy/output/pdf/antropy_combined.pdf` and the
-validation reports under `output/reports/`. The repository's
+Inspect `projects/working/antropy/output/pdf/antropy_combined.pdf` and
+`projects/working/antropy/output/web/index.html`. Review the
+validation reports under `output/reports/`. To share the HTML reader,
+keep the `web/` and `figures/` directories together under the same parent.
+The repository's
 `antropy-methods.pdf` and `output/provenance/` record the native publication
 build. Use a separate worktree for native regeneration and verification.

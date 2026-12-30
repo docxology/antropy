@@ -2,7 +2,8 @@
 
 Daniel Ari Friedman’s methods manuscript documents the estimator definitions,
 synthetic experiments, computational costs and inference limits for
-`antropy-hd` 0.3.1. Start with the [abstract](00_abstract.md), the
+`antropy-hd`. The [published release](../releases.md#v031) retains its
+original software citation. Start with the [abstract](00_abstract.md), the
 [methodology](03_methodology.md), the [results](06_results.md) and the
 [inference and power analysis](07_inference_and_power.md).
 

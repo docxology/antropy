@@ -2,7 +2,7 @@ schema_version: 1
 title: 'antropy: native multidimensional entropy and configurable complexity analysis'
 subtitle: 'Methods, replicated synthetic studies, and resource-aware reproducibility'
 document_id: antropy
-date: '2026-10-11'
+date: '2026-12-29'
 affiliations:
   Daniel Ari Friedman: Active Inference Institute
 orcids: {}

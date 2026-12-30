@@ -26,4 +26,4 @@ The project has four connected aims: state estimator contracts precisely;
 preserve native geometry and explicit degeneracy; produce a replicated synthetic
 study with complete result coverage; and bind measured outputs to executable,
 resource-aware software and a configurable manuscript. The source repository is
-[the configured public project]({{REPOSITORY_URL}}).
+<{{REPOSITORY_URL}}>.

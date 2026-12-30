@@ -23,7 +23,7 @@ source and {{INFRA_COVERAGE_FLOOR}} percent for research infrastructure.
 The title, author metadata, version, design, measurements, tables and figure
 paths are sourced from the validated publication profile, project manifest and
 generated reports. Template variables must all resolve before rendering. The
-shared implementation is [docxology/template]({{TEMPLATE_REPOSITORY}}), pinned at
+shared implementation is <{{TEMPLATE_REPOSITORY}}>, pinned at
 `{{TEMPLATE_REVISION}}`, using the canonical `{{TEMPLATE_EXEMPLAR}}` conventions.
 Actual installed Python and Lua source files are authenticated against their
 installer RECORD hashes. Pandoc, Pandoc-crossref, BibTeX and the selected LaTeX
