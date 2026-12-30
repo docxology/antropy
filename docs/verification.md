@@ -22,7 +22,7 @@ uv run pytest --cov=src/antropy_hd --cov-branch
 | Lint/format/types | `ruff check`, `ruff format --check`, `basedpyright` |
 | Pipeline artifacts | experiment/study/benchmark/power producers followed by `scripts/validate_artifacts.py` |
 | Manuscript | `scripts/build_manuscript.py` and the hydrated sources under `output/manuscript/`; the placeholder-free overview is `docs/manuscript/repository_overview.md` |
-| Versioning | `0.3.1` across `pyproject.toml`, `antropy_hd.__version__`, `CITATION.cff`, and `CHANGELOG.md` |
+| Versioning | The development version agrees across `pyproject.toml`, `antropy_hd.__version__`, `CITATION.cff`, and `CHANGELOG.md` |
 
 ## Expected results
 

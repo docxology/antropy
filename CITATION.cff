@@ -1,10 +1,22 @@
 cff-version: 1.2.0
-message: Please cite this software and the original estimator sources you use.
+message: >-
+  Cite this development checkout by repository and exact commit. For the
+  released software, cite the 0.3.1 archive below. Please also cite the
+  original estimator sources you use.
 type: software
 title: 'antropy: native multidimensional entropy and configurable complexity analysis'
-version: 0.3.1
-doi: 10.5281/zenodo.23306201
-date-released: 2026-10-11
+version: 2026.12.29
+references:
+  - type: software
+    title: 'antropy: native multidimensional entropy and configurable complexity analysis'
+    authors:
+      - family-names: Friedman
+        given-names: Daniel Ari
+        affiliation: Active Inference Institute
+    version: 0.3.1
+    date-released: 2026-10-11
+    doi: 10.5281/zenodo.23306201
+    repository-code: https://github.com/docxology/antropy/tree/v0.3.1
 authors:
   - family-names: Friedman
     given-names: Daniel Ari

@@ -20,6 +20,12 @@
   before validating their source-bound manifest. Retain validation before and
   after the test suites; dependency-lock changes cannot authenticate stale outputs.
 
+## [2026.12.29] (planned)
+
+- Use calendar versions for development and preserve the v0.3.1 release
+  citation. Build PDF and HTML readers from the same source sections
+  and the recorded experiment values.
+
 ## 0.3.1 — 2026-10-11
 
 - Added a documentation index and source quickstart, a complete estimator-family
